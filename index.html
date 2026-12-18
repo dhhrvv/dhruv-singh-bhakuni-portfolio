@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dhruv Singh Bhakuni portfolio</title>
+<meta name="claude:search" content="Dark, orange-accented personal portfolio site of a social media and content manager from Jaipur. Scroll through live-counting stats, a views spike chart, a swipeable gallery of real YouTube and Instagram Insights screenshots, services, an experience timeline and contact details. Also known as a social media manager portfolio, creator resume site or personal landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: dark stage, ember-orange spotlight, giant type, receipts (real Insights screenshots) as proof. */
+:root{--ink:#0e0d0c;--ink2:#171513;--line:#2a2623;--paper:#f4ece0;--mute:#a79d90;--ember:#ff5a1f;--flame:#ffb020;--display:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif;--body:"Instrument Sans",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+section{scroll-margin-top:90px}
+body{background:var(--ink);color:var(--paper);font-family:var(--body);font-size:17px;line-height:1.55;overflow-x:hidden}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:.95;letter-spacing:-.02em}
+a{color:inherit}
+img{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--flame);outline-offset:3px}
+.wrap{width:min(1160px,100% - 32px);margin-inline:auto}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div id="prog" aria-hidden="true"></div>
+<div id="cur" aria-hidden="true"><span></span></div>
+
+<style>
+#prog{position:fixed;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,var(--ember),var(--flame));z-index:60}
+#cur{position:fixed;left:0;top:0;width:14px;height:14px;border-radius:50%;background:var(--ember);pointer-events:none;z-index:70;transform:translate(-100px,-100px);mix-blend-mode:screen;transition:width .2s,height .2s,background .2s;display:none}
+#cur span{position:absolute;inset:0;display:grid;place-items:center;font:600 11px var(--mono);color:var(--ink);opacity:0;letter-spacing:.06em}
+#cur.big{width:84px;height:84px;margin:-35px 0 0 -35px;background:var(--flame);mix-blend-mode:normal}
+#cur.big span{opacity:1}
+@media (pointer:fine){#cur{display:block}body.has-cur,body.has-cur a,body.has-cur button,body.has-cur summary{cursor:none}}
+nav{position:sticky;top:12px;z-index:50;margin-top:12px}
+nav .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 18px;border:1px solid var(--line);border-radius:99px;background:rgba(23,21,19,.82);backdrop-filter:blur(10px)}
+nav b{font:800 20px var(--display);letter-spacing:-.03em}
+nav b i{color:var(--ember);font-style:normal}
+nav ul{display:flex;gap:22px;list-style:none;font-size:14px}
+nav ul a{text-decoration:none;color:var(--mute);transition:color .2s}
+nav ul a:hover{color:var(--paper)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:99px;padding:11px 20px;font:600 14px var(--body);background:var(--ember);color:var(--ink);text-decoration:none;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px) rotate(-1deg);background:var(--flame)}
+.btn.ghost{background:transparent;color:var(--paper);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--ember);background:transparent}
+@media (max-width:720px){nav ul{display:none}}
+</style>
+<nav><div class="wrap"><div class="bar">
+  <b>DSB<i>.</i></b>
+  <ul><li><a href="#numbers">Numbers</a></li><li><a href="#vistora">Spotlight</a></li><li><a href="#work">Work</a></li><li><a href="#hooks">Hooks</a></li><li><a href="#craft">Craft</a></li><li><a href="#journey">Journey</a></li></ul>
+  <a class="btn" href="#contact">Let's talk</a>
+</div></div></nav>
+
+<style>
+.hero{position:relative;padding:56px 0 40px;isolation:isolate;--mx:70%;--my:30%}
+.hero #feed{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.hero::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(460px circle at var(--mx) var(--my),rgba(255,176,32,.13),transparent 60%)}
+.hero::before{content:"";position:absolute;z-index:-1;right:-10%;top:-10%;width:70vw;max-width:820px;aspect-ratio:1;background:radial-gradient(circle,rgba(255,90,31,.38),rgba(255,90,31,0) 62%);filter:blur(10px);animation:pulse 7s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.12);opacity:.8}}
+.hero .grid{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(46px,8.4vw,118px);font-weight:800;font-stretch:80%;margin:18px 0 22px}
+.hero h1 em{font-style:normal;color:var(--ember);display:inline-block;position:relative}
+.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.04em;height:.07em;background:var(--flame);transform-origin:left;animation:ul 3s ease-in-out infinite}
+@keyframes ul{0%{transform:scaleX(0)}40%,80%{transform:scaleX(1)}100%{transform:scaleX(0);transform-origin:right}}
+.hero p.lead{max-width:56ch;color:#d8cfc2;font-size:19px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.story{position:relative;justify-self:center;width:min(100%,380px);aspect-ratio:3/4.2;border-radius:28px;padding:3px;background:conic-gradient(from 0deg,var(--ember),var(--flame),#ff2d6f,var(--ember));animation:spin 8s linear infinite}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spin{to{filter:hue-rotate(40deg)}}
+.story .in{position:relative;height:100%;border-radius:25px;overflow:hidden;background:var(--ink2)}
+.story img{width:100%;height:100%;object-fit:cover;object-position:50% 38%;transform:scale(1.04);transition:transform .6s}
+.story:hover img{transform:scale(1.1) rotate(1deg)}
+.story .bars{position:absolute;left:14px;right:14px;top:12px;display:flex;gap:5px}
+.story .bars i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.35);overflow:hidden}
+.story .bars i::after{content:"";display:block;height:100%;width:0;background:#fff}
+.story .bars i.done::after{width:100%}
+.story .bars i.cur::after{animation:bar 4.5s linear forwards}
+.story{cursor:pointer;user-select:none}
+.sl{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;padding:34px 26px 26px;gap:8px}
+.sl.on{display:flex}
+.sl small{font:600 12px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.sl b{font:800 clamp(84px,17vw,132px) var(--display);font-stretch:78%;line-height:.86;letter-spacing:-.04em}
+.sl span{font:600 20px var(--display);max-width:14ch;line-height:1.1}
+.sl.s1{background:var(--ember);color:var(--ink)}.sl.s2{background:var(--flame);color:var(--ink)}.sl.s3{background:var(--paper);color:var(--ink)}
+.sl em{position:absolute;right:16px;bottom:14px;font:500 11px var(--mono);font-style:normal;opacity:.7}
+@keyframes bar{from{width:0}to{width:100%}}
+.story .cap{position:absolute;left:0;right:0;bottom:0;padding:60px 18px 18px;background:linear-gradient(transparent,rgba(14,13,12,.92))}
+.story .cap b{display:block;font:700 20px var(--display)}
+.story .cap span{font-size:13px;color:#d8cfc2}
+.chip{position:absolute;padding:8px 14px;border-radius:14px;background:var(--paper);color:var(--ink);font:700 14px var(--display);box-shadow:0 12px 30px rgba(0,0,0,.5);white-space:nowrap;animation:bob 5s ease-in-out infinite}
+.chip small{display:block;font:500 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#6b6258}
+.chip.c1{left:-26px;top:18%;transform:rotate(-6deg)}
+.chip.c2{right:-22px;top:46%;transform:rotate(5deg);background:var(--flame);animation-delay:-2s}
+.chip.c3{left:-14px;bottom:24%;transform:rotate(-3deg);background:var(--ember);animation-delay:-3.5s}
+@keyframes bob{50%{translate:0 -10px}}
+@media (max-width:860px){.hero .grid{grid-template-columns:1fr}.story{width:min(100%,340px)}.chip.c1{left:-4px}.chip.c2{right:-4px}.chip.c3{left:-2px}}
+</style>
+<header class="hero"><canvas id="feed" aria-hidden="true"></canvas><div class="wrap grid">
+  <div>
+    <span class="mono">Social media &amp; content manager · Jaipur, Rajasthan</span>
+    <h1>I make people <em id="rot">stop scrolling.</em></h1>
+    <p class="lead">Hi, I'm Dhruv.  I plan, shoot and grow YouTube and Instagram content for education, food, travel and lifestyle brands. Reels past 10 million views, one account at 386K followers, and a content bank of 200+ ideas that never runs dry.</p>
+    <p class="mono" style="margin-top:16px;color:var(--flame)">Every falling card is a feed. Move your mouse or finger to make it stop.</p>
+    <div class="cta"><a class="btn" href="#work">See the receipts</a><button class="btn ghost" type="button" data-copy="dhruvsinghbhakuni8@gmail.com">Copy my email</button></div>
+  </div>
+  <div class="story" id="story" title="Tap for the next story">
+    <div class="in">
+      <img src="assets/dhruv.jpg" alt="Dhruv Singh Bhakuni smiling in an orange kurta with a patterned scarf" width="1000" height="1333">
+      <div class="sl s1"><small>Vistora · one Reel</small><b>10M+</b><span>views on a single Reel</span><em>tap for next →</em></div><div class="sl s2"><small>Shri Govind Devji Wale</small><b>386K</b><span>followers on an account I run</span><em>tap for next →</em></div><div class="sl s3"><small>Matrix High School</small><b>1.3Cr</b><span>YouTube views in 90 days</span><em>tap to restart →</em></div>
+      <div class="bars"><i class="cur"></i><i></i><i></i><i></i></div>
+      <div class="cap"><b>Dhruv Singh Bhakuni</b><span>Content Manager at Matrix Academy</span></div>
+    </div>
+    <div class="chip c1"><small>Reel</small>10M+ views</div>
+    <div class="chip c2"><small>Managed account</small>386K followers</div>
+    <div class="chip c3"><small>YouTube, 90 days</small>1.3 Cr views</div>
+  </div>
+</div></header>
+
+<style>
+.mq{border-block:1px solid var(--line);overflow:hidden;background:var(--ink2);transform:rotate(-1.2deg);margin:28px -2vw 0}
+.mq .tr{display:flex;width:max-content;animation:mq 38s linear infinite}
+.mq:hover .tr{animation-play-state:paused}
+.mq span{font:800 clamp(22px,3.4vw,40px) var(--display);font-stretch:80%;text-transform:uppercase;padding:14px 26px;white-space:nowrap;letter-spacing:-.01em}
+.mq span:nth-child(even){color:transparent;-webkit-text-stroke:1.5px var(--ember)}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<div class="mq" aria-hidden="true"><div class="tr" id="tr"></div></div>
+
+<style>
+#numbers{padding:110px 0 40px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.head h2{font-size:clamp(38px,6vw,84px);font-weight:800;font-stretch:80%;max-width:14ch}
+.head p{max-width:42ch;color:var(--mute)}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.num{border:1px solid var(--line);border-radius:22px;padding:22px;background:var(--ink2);position:relative;overflow:hidden;transition:transform .3s,border-color .3s}
+.num:hover{transform:translateY(-6px);border-color:var(--ember)}
+.num strong{display:block;font:800 clamp(38px,5vw,64px) var(--display);font-stretch:80%;letter-spacing:-.03em;line-height:1;color:var(--paper);font-variant-numeric:tabular-nums}
+.num strong sup{font-size:.45em;color:var(--ember);margin-left:2px;vertical-align:top;position:relative;top:.2em}
+.num p{margin-top:10px;font-size:14px;color:var(--mute)}
+.num .who{display:block;margin-top:14px}
+.num.hot{grid-column:span 2;background:linear-gradient(135deg,var(--ember),#e8420c);color:var(--ink);border-color:transparent}
+.num.hot strong,.num.hot p,.num.hot .mono{color:var(--ink)}
+.num.hot strong{font-size:clamp(40px,6.6vw,88px);white-space:nowrap}
+.spike{margin-top:14px;border:1px solid var(--line);border-radius:22px;background:var(--ink2);padding:22px 22px 14px}
+.spike .top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+.spike h3{font-size:26px;font-weight:700}
+.spike svg{width:100%;height:auto;display:block;overflow:visible}
+.spike .g{stroke:var(--line);stroke-width:1}
+.spike text{fill:var(--mute);font:11px var(--mono)}
+.spike .ln{fill:none;stroke:var(--ember);stroke-width:3;stroke-linejoin:round;stroke-dasharray:1400;stroke-dashoffset:0}
+.spike.go .ln{animation:draw 2.4s ease-out}
+@keyframes draw{from{stroke-dashoffset:1400}to{stroke-dashoffset:0}}
+.spike .note{font-size:13px;color:var(--mute);margin-top:6px}
+@media (max-width:900px){.nums{grid-template-columns:1fr 1fr}.num.hot{grid-column:span 2}}
+@media (max-width:480px){.nums{grid-template-columns:1fr}.num.hot{grid-column:auto}}
+</style>
+<section id="numbers"><div class="wrap">
+  <div class="head"><h2>The numbers, straight from Insights.</h2><p>Every figure below comes from a real YouTube Studio or Instagram Insights screen. Tap any card in the next section to open the screenshot.</p></div>
+  <div class="nums">
+    <div class="num hot"><span class="mono">Vistora · Instagram · 30 days</span><strong><span data-to="11589504" data-intl="1">11,589,504</span></strong><p>total views, reached by 7,501,840 viewers. Reels delivered 1.2 Cr of them.</p></div>
+    <div class="num"><span class="mono who">Matrix High School · YouTube</span><strong><span data-to="1.3" data-dec="1">1.3</span><sup>Cr</sup></strong><p>views in 90 days, with 6.8M engaged views.</p></div>
+    <div class="num"><span class="mono who">Matrix High School · YouTube</span><strong><span data-to="51160">51,160</span></strong><p>subscribers. +2.7K in the last 28 days.</p></div>
+    <div class="num"><span class="mono who">Shri Govind Devji Wale · Instagram</span><strong><span data-to="386">386</span><sup>K</sup></strong><p>followers. 12.9M views in the last 30 days.</p></div>
+    <div class="num"><span class="mono who">Vistora · Instagram</span><strong>+<span data-to="60.5" data-dec="1">60.5</span><sup>%</sup></strong><p>follower growth in the same 30 days.</p></div>
+    <div class="num"><span class="mono who">Matrix Academy</span><strong><span data-to="200">200</span><sup>+</sup></strong><p>ideas in the content bank I built for steady publishing.</p></div>
+    <div class="num"><span class="mono who">Pav Bhaji FR · Instagram</span><strong><span data-to="1">1</span><sup>M+</sup></strong><p>views on multiple Reels, on a page with 2.6K+ followers.</p></div>
+  </div>
+  <div class="spike" id="spike">
+    <div class="top"><h3>One Reel. One spike.</h3><span class="mono">Vistora · daily views · 15 Nov to 14 Dec 2026</span></div>
+    <svg viewBox="0 0 620 240" role="img" aria-label="Line chart of daily Instagram views for Vistora, flat near zero until early December, then a spike to about 86 lakh views in a day, then a fast fall.">
+      <defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--ember)" stop-opacity=".45"/><stop offset="1" style="stop-color:var(--ember)" stop-opacity="0"/></linearGradient></defs>
+      <g class="g"><line x1="40" y1="20" x2="610" y2="20"/><line x1="40" y1="110" x2="610" y2="110"/><line x1="40" y1="200" x2="610" y2="200"/></g>
+      <text x="0" y="24">86L</text><text x="0" y="114">43L</text><text x="14" y="204">0</text>
+      <text x="40" y="226">15 Nov</text><text x="300" y="226">29 Nov</text><text x="568" y="226">14 Dec</text>
+      <path d="M40 199 L320 199 L500 198 L512 196 L530 20 L546 168 L562 190 L580 195 L610 197 L610 200 L40 200Z" fill="url(#fill)"/>
+      <path class="ln" d="M40 199 L320 199 L500 198 L512 196 L530 20 L546 168 L562 190 L580 195 L610 197"/>
+      <circle cx="530" cy="20" r="6" style="fill:var(--flame)"/>
+      <line id="scl" x1="0" x2="0" y1="20" y2="200" style="stroke:var(--flame)" stroke-width="1" stroke-dasharray="4 4" opacity="0"/><circle id="scd" r="5" style="fill:var(--flame)" opacity="0"/><text id="sct" x="0" y="12" style="fill:#f4ece0;font-weight:500" opacity="0"></text>
+      <rect id="scr" x="40" y="0" width="570" height="210" fill="transparent" style="cursor:crosshair"/>
+      <text x="400" y="34" style="fill:var(--flame)">peak day, about 86L views</text>
+    </svg>
+    <p class="note">Move your cursor or finger over the chart. Shape redrawn from the Insights graph, so readings are approximate. The axis values are the ones shown in the screenshot.</p>
+  </div>
+</div></section>
+
+<style>
+#vistora{padding:90px 0 30px}
+.vgrid{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:center}
+.phone{position:relative;width:min(100%,320px);justify-self:center;border-radius:44px;padding:10px;background:linear-gradient(145deg,#3d3631,#15120f);box-shadow:0 40px 90px rgba(0,0,0,.65),0 0 0 2px #0a0908,0 0 130px rgba(255,90,31,.28);transition:transform .15s ease-out;will-change:transform}
+.phone .scr{position:relative;border-radius:34px;overflow:hidden;background:#0a0d10}
+.phone .scr img{width:100%;height:auto;aspect-ratio:736/1600;display:block}
+.pin{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:0;background:var(--ember);color:var(--ink);font:700 13px var(--mono);cursor:pointer;z-index:2}
+.pin::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--ember);animation:ping 2s ease-out infinite}
+.pin.on{background:var(--flame)}.pin.on::before{border-color:var(--flame)}
+@keyframes ping{from{transform:scale(.6);opacity:1}to{transform:scale(1.7);opacity:0}}
+.panel{border:1px solid var(--line);border-radius:28px;padding:30px;background:var(--ink2);min-height:360px;display:flex;flex-direction:column}
+.panel .big{font:800 clamp(52px,8vw,108px) var(--display);font-stretch:78%;line-height:.92;letter-spacing:-.03em;color:var(--ember);margin:14px 0 10px;font-variant-numeric:tabular-nums;word-break:break-word}
+.panel .delta{display:inline-block;align-self:flex-start;border-radius:99px;padding:5px 12px;background:rgba(255,176,32,.15);color:var(--flame);font:600 13px var(--mono)}
+.panel p{color:#d8cfc2;max-width:48ch;margin-top:14px}
+.vtabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:24px}
+.vtabs button{border:1px solid var(--line);background:transparent;color:var(--mute);border-radius:99px;padding:8px 14px;font:500 13px var(--body);cursor:pointer;transition:all .2s}
+.vtabs button:hover{border-color:var(--ember);color:var(--paper)}
+.vtabs button.on{background:var(--ember);border-color:var(--ember);color:var(--ink)}
+@media (max-width:860px){.vgrid{grid-template-columns:1fr;gap:34px}}
+</style>
+<section id="vistora"><div class="wrap">
+  <div class="head"><h2>Vistora, up close.</h2><p>The full Instagram dashboard, not a crop. Tap the numbered dots on the phone to read each number.</p></div>
+  <div class="vgrid">
+    <div class="phone" id="phone"><div class="scr">
+      <img src="assets/ig-vistora.jpg" alt="Full Instagram dashboard for Vistora: 11,589,504 views, 7,501,840 viewers, a spike graph, and views by content type" loading="lazy">
+      <button class="pin on" type="button" data-k="0" style="left:23%;top:30.5%" aria-label="Views">1</button>
+      <button class="pin" type="button" data-k="1" style="left:63%;top:30.5%" aria-label="Viewers">2</button>
+      <button class="pin" type="button" data-k="2" style="left:90%;top:30.5%" aria-label="Followers">3</button>
+      <button class="pin" type="button" data-k="3" style="left:81%;top:43%" aria-label="Spike">4</button>
+      <button class="pin" type="button" data-k="4" style="left:50%;top:75.5%" aria-label="Reels">5</button>
+    </div></div>
+    <div class="panel" aria-live="polite">
+      <span class="mono" id="pk">Views · last 30 days</span>
+      <div class="big" id="pb">11,589,504</div>
+      <span class="delta" id="pd">+526.7% vs 14 Nov</span>
+      <p id="pp">Total views on the Vistora account in 30 days. That is about 1.16 Cr.</p>
+      <div class="vtabs" id="vt"><button type="button" class="on" data-k="0">Views</button><button type="button" data-k="1">Viewers</button><button type="button" data-k="2">Followers</button><button type="button" data-k="3">The spike</button><button type="button" data-k="4">Reels</button></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+#work{padding:90px 0 40px}
+.scroller{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 16px 28px;margin-inline:calc(50% - 50vw);padding-inline:max(16px,calc(50vw - 580px));scrollbar-width:thin;scrollbar-color:var(--ember) var(--line);scroll-padding-inline:max(16px,calc(50vw - 580px))}
+.card{flex:0 0 min(86vw,420px);min-width:0;scroll-snap-align:start;border:1px solid var(--line);border-radius:26px;background:var(--ink2);overflow:hidden;display:flex;flex-direction:column;transition:border-color .3s,transform .15s;transform-style:preserve-3d;text-align:left;color:inherit;font:inherit;padding:0;cursor:pointer}
+.card:hover{border-color:var(--ember)}
+.card .shot{position:relative;aspect-ratio:16/10;overflow:hidden;background:#000}
+.card .shot img{width:100%;height:100%;object-fit:cover;object-position:top left;transition:transform .5s}
+.card.ph .shot img{object-position:top center}
+.card:hover .shot img{transform:scale(1.06)}
+.card.vis .shot img{object-position:50% 27%;filter:brightness(1.12) contrast(1.05)}
+.card .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,var(--ink2))}
+.card .tag{position:absolute;z-index:2;left:14px;top:14px;padding:5px 11px;border-radius:99px;background:var(--ember);color:var(--ink);font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.card .body{padding:6px 22px 24px;display:flex;flex-direction:column;gap:12px;flex:1}
+.card h3{font-size:30px;font-weight:700}
+.card .role{font-size:14px;color:var(--mute)}
+.card .st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:auto;padding-top:8px}
+.card .st div{border-top:2px solid var(--ember);padding-top:8px}
+.card .st b{display:block;font:800 24px var(--display);font-stretch:80%;line-height:1;font-variant-numeric:tabular-nums}
+.card .st span{font-size:12px;color:var(--mute);line-height:1.3;display:block;margin-top:4px}
+.scrollnav{display:flex;gap:10px}
+.scrollnav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--ink2);color:var(--paper);font-size:20px;cursor:pointer;transition:background .2s,border-color .2s}
+.scrollnav button:hover{border-color:var(--ember);background:var(--ember);color:var(--ink)}
+#lb{position:fixed;inset:0;z-index:80;background:rgba(8,7,6,.94);display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;gap:14px}
+#lb.on{display:flex}
+#lb .imgs{display:flex;gap:14px;overflow:auto;max-width:100%;max-height:76vh;align-items:flex-start;scroll-snap-type:x mandatory}
+#lb img{max-height:74vh;width:auto;max-width:92vw;border-radius:14px;border:1px solid var(--line);scroll-snap-align:center}
+#lb p{color:var(--mute);font-size:14px;text-align:center;max-width:60ch}
+#lb button{position:absolute;top:16px;right:16px}
+</style>
+<section id="work">
+  <div class="wrap head"><h2>Selected work, with proof.</h2>
+    <div style="display:grid;gap:16px;justify-items:start"><p>Five accounts. Real dashboards. Swipe, drag or use the arrows, then tap a card to see the full screenshot.</p>
+    <div class="scrollnav"><button type="button" id="prev" aria-label="Previous project">←</button><button type="button" id="next" aria-label="Next project">→</button></div></div>
+  </div>
+  <div class="scroller" id="sc" tabindex="0" aria-label="Selected work">
+    <button class="card" type="button" data-imgs="assets/yt-matrix-overview.jpg,assets/yt-matrix-audience.jpg" data-cap="MATRIX HIGH SCHOOL · YouTube Studio · channel insights (90 days) and audience (28 days)">
+      <div class="shot"><span class="tag">YouTube · Matrix Academy</span><img src="assets/yt-matrix-overview.jpg" alt="YouTube Studio channel insights for Matrix High School showing 1.3 Cr views and 51,160 subscribers" loading="lazy"></div>
+      <div class="body"><h3>Matrix High School</h3><p class="role">Content Manager, Sep 2026 to now. YouTube and Instagram planning, SEO titles, tags and thumbnail direction.</p>
+      <div class="st"><div><b>1.3 Cr</b><span>views, 90 days</span></div><div><b>51,160</b><span>subscribers</span></div><div><b>20.9L</b><span>monthly audience</span></div></div></div>
+    </button>
+    <button class="card ph vis" type="button" data-imgs="assets/ig-vistora.jpg" data-cap="VISTORA · Instagram Insights · 30 days">
+      <div class="shot"><span class="tag">Instagram · Vistora</span><img src="assets/ig-vistora.jpg" alt="Instagram dashboard showing 11,589,504 views and 7,501,840 viewers in 30 days" loading="lazy"></div>
+      <div class="body"><h3>Vistora</h3><p class="role">Social Media Executive (freelance), Aug to Nov 2026. Weddings and hospitality cinematography page. One Reel crossed 10 million views.</p>
+      <div class="st"><div><b>1.16 Cr</b><span>views, 30 days</span></div><div><b>75L</b><span>viewers</span></div><div><b>+60.5%</b><span>followers</span></div></div></div>
+    </button>
+    <button class="card ph" type="button" data-imgs="assets/ig-govinddevji.jpg" data-cap="SHRI GOVIND DEVJI WALE · Instagram profile and dashboard">
+      <div class="shot"><span class="tag">Instagram · Freelance</span><img src="assets/ig-govinddevji.jpg" alt="Instagram profile of Shri Govind Devji Wale with 386K followers and 12.9M views in 30 days" loading="lazy"></div>
+      <div class="body"><h3>Shri Govind Devji Wale</h3><p class="role">Social Media Content Manager (freelance), Jan 2026 to now. Unofficial darshan updates page. Ideas, calendar, uploads and performance reviews.</p>
+      <div class="st"><div><b>386K</b><span>followers</span></div><div><b>12.9M</b><span>views, 30 days</span></div><div><b>2,377</b><span>posts</span></div></div></div>
+    </button>
+    <button class="card" type="button" data-imgs="assets/yt-coachings.jpg" data-cap="BEST COACHINGS IN SIKAR · YouTube Studio · 28 days">
+      <div class="shot"><span class="tag">YouTube · Sikar</span><img src="assets/yt-coachings.jpg" alt="YouTube Studio insights for Best Coachings In Sikar showing 9.2K views and 148.8 watch hours" loading="lazy"></div>
+      <div class="body"><h3>Best Coachings In Sikar</h3><p class="role">Manager access. Comparison videos such as Kota vs Sikar and top NEET coaching lists.</p>
+      <div class="st"><div><b>9.2K</b><span>views, 28 days</span></div><div><b>148.8</b><span>watch hours</span></div><div><b>+28</b><span>subscribers</span></div></div></div>
+    </button>
+    <button class="card" type="button" data-imgs="assets/yt-goodschools.jpg" data-cap="GOOD SCHOOLS IN RAJASTHAN · YouTube Studio · 28 days">
+      <div class="shot"><span class="tag">YouTube · Rajasthan</span><img src="assets/yt-goodschools.jpg" alt="YouTube Studio insights for Good Schools in Rajasthan showing 2.8K views and 406 subscribers" loading="lazy"></div>
+      <div class="body"><h3>Good Schools in Rajasthan</h3><p class="role">Manager access. Boarding, CBSE and sports school guides for Sikar families.</p>
+      <div class="st"><div><b>2.8K</b><span>views, 28 days</span></div><div><b>45.8</b><span>watch hours</span></div><div><b>406</b><span>subscribers</span></div></div></div>
+    </button>
+  </div>
+</section>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Screenshot"><button class="btn ghost" type="button" id="lbx">Close ✕</button><div class="imgs" id="lbi"></div><p id="lbc"></p></div>
+
+<style>
+#hooks{padding:100px 0 20px}
+.slot{border:1px solid var(--line);border-radius:30px;background:var(--ink2);padding:clamp(22px,4vw,44px);display:grid;gap:26px;position:relative;overflow:hidden}
+.slot::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:linear-gradient(90deg,transparent,var(--ember),transparent);opacity:.35}
+.slot .win{position:relative;min-height:clamp(120px,18vw,210px);display:flex;align-items:center}
+.slot .t{font:800 clamp(30px,5.6vw,70px) var(--display);font-stretch:80%;line-height:1;letter-spacing:-.02em;text-wrap:balance;transition:filter .1s}
+.slot .t.spin{filter:blur(3px);color:var(--mute)}
+.slot .meta{display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.slot .live{display:flex;align-items:center;gap:12px;min-width:min(100%,360px);flex:1}
+.slot .live i{flex:1;height:8px;border-radius:8px;background:var(--line);overflow:hidden;position:relative}
+.slot .live i::after{content:"";position:absolute;inset:0;width:var(--w,100%);background:linear-gradient(90deg,var(--ember),var(--flame));border-radius:8px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.slot .live b{font:700 22px var(--display);font-variant-numeric:tabular-nums;min-width:3ch}
+.slot .live::before{content:"";width:10px;height:10px;border-radius:50%;background:#ff3b30;animation:blink 1.2s infinite;flex:none}
+@keyframes blink{50%{opacity:.25}}
+</style>
+<section id="hooks"><div class="wrap">
+  <div class="head"><h2>The hook machine.</h2><p>Real video titles from the Sikar and Rajasthan channels. Pull the lever to see one, and how many people were watching it when I took the screenshot.</p></div>
+  <div class="slot">
+    <span class="mono" id="hc">Best Coachings In Sikar · YouTube</span>
+    <div class="win"><div class="t" id="ht">Kota vs Sikar कौन है Best?</div></div>
+    <div class="meta"><div class="live"><i id="hbar" style="--w:100%"></i><b id="hw">478</b><span class="mono">watching then</span></div><button class="btn" type="button" id="pull">Pull the lever ↻</button></div>
+  </div>
+</div></section>
+
+<style>
+#viral{padding:100px 0 20px}
+.game{border:1px solid var(--line);border-radius:30px;background:var(--ink2);padding:clamp(22px,4vw,44px);display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;position:relative;overflow:hidden}
+.game .cnt{font:800 clamp(48px,9vw,120px) var(--display);font-stretch:78%;line-height:.9;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--paper);margin:10px 0 6px;word-break:break-word}
+.game .meter{height:12px;border-radius:12px;background:var(--line);overflow:hidden;margin:16px 0 20px}
+.game .meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ember),var(--flame));border-radius:12px;transition:width .25s}
+.game .ms{display:grid;gap:10px}
+.game .ms div{display:flex;gap:12px;align-items:center;border:1px dashed var(--line);border-radius:14px;padding:10px 14px;color:var(--mute);font-size:15px;transition:all .4s}
+.game .ms div b{font:700 18px var(--display);min-width:64px}
+.game .ms div.on{border:1px solid var(--ember);color:var(--paper);background:rgba(255,90,31,.1)}
+.game .ms div.on b{color:var(--ember)}
+.stage{position:relative;display:grid;place-items:center;min-height:320px}
+.post{width:min(78vw,250px);aspect-ratio:1;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,var(--flame),var(--ember) 60%);color:var(--ink);font:800 28px var(--display);font-stretch:80%;line-height:1;cursor:pointer;box-shadow:0 0 0 10px rgba(255,90,31,.12),0 0 0 22px rgba(255,90,31,.06),0 30px 60px rgba(0,0,0,.5);transition:transform .08s;touch-action:manipulation;user-select:none}
+.post:active,.post.hit{transform:scale(.93)}
+.post small{display:block;font:500 12px var(--mono);letter-spacing:.08em;margin-top:8px;text-transform:uppercase}
+.fl{position:absolute;pointer-events:none;font:800 22px var(--display);color:var(--flame);z-index:3;white-space:nowrap}
+.game .win{display:none;grid-column:1/-1;text-align:center;border-top:1px solid var(--line);padding-top:24px}
+.game.done .win{display:block}
+.game .win h3{font-size:clamp(28px,4vw,48px);margin-bottom:14px}
+@media (max-width:860px){.game{grid-template-columns:1fr}.stage{min-height:290px}}
+</style>
+<section id="viral"><div class="wrap">
+  <div class="head"><h2>Go viral. Yes, really.</h2><p>A toy, not real data. Tap Post Reel and watch the views climb. Tap fast for a combo. The milestones on the left are the real ones from my work.</p></div>
+  <div class="game" id="game">
+    <div>
+      <span class="mono">Total views</span>
+      <div class="cnt" id="gc">0</div>
+      <span class="mono" id="gm">Combo x1</span>
+      <div class="meter"><i id="gb"></i></div>
+      <div class="ms">
+        <div data-at="1000000"><b>10 L</b>Pav Bhaji FR: multiple Reels crossed 1 million views.</div>
+        <div data-at="10000000"><b>1 Cr</b>Vistora: one Reel crossed 10 million views.</div>
+        <div data-at="13000000"><b>1.3 Cr</b>Matrix High School: YouTube views in 90 days.</div>
+      </div>
+    </div>
+    <div class="stage" id="stage"><button class="post" type="button" id="post">Post<br>Reel<small>tap me</small></button></div>
+    <div class="win"><h3>That took you a few seconds. For real pages it takes a plan.</h3><a class="btn" href="#contact">Let's plan yours</a> <button class="btn ghost" type="button" id="greset">Play again</button></div>
+  </div>
+</div></section>
+
+<style>
+#craft{padding:100px 0 30px}
+.cols{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:start}
+.cols h2{font-size:clamp(38px,6vw,84px);font-weight:800;font-stretch:80%;position:sticky;top:90px}
+details{border-bottom:1px solid var(--line);padding:0}
+details:first-child{border-top:1px solid var(--line)}
+summary{list-style:none;display:flex;align-items:center;gap:18px;padding:22px 4px;cursor:pointer;font:700 clamp(22px,3vw,32px) var(--display);letter-spacing:-.01em;transition:color .2s,padding .3s}
+summary::-webkit-details-marker{display:none}
+summary .n{font:500 12px var(--mono);color:var(--ember);min-width:26px}
+summary::after{content:"+";margin-left:auto;font:400 30px var(--body);color:var(--ember);transition:transform .3s}
+details[open] summary::after{transform:rotate(135deg)}
+summary:hover{color:var(--flame);padding-left:12px}
+details p{padding:0 4px 24px 48px;color:#d8cfc2;max-width:58ch}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.tools span{border:1px solid var(--line);border-radius:99px;padding:9px 18px;font:500 14px var(--body);background:var(--ink2);transition:border-color .2s,transform .2s}
+.tools span:hover{border-color:var(--ember);transform:translateY(-3px) rotate(-2deg)}
+@media (max-width:860px){.cols{grid-template-columns:1fr;gap:24px}.cols h2{position:static}details p{padding-left:4px}}
+</style>
+<section id="craft"><div class="wrap cols">
+  <h2>What I actually do.</h2>
+  <div>
+    <details open><summary><span class="n">01</span>Content strategy</summary><p>Themes matched to what the audience needs, content calendars, and a bank of 200+ ideas so publishing stays steady.</p></details>
+    <details><summary><span class="n">02</span>YouTube growth</summary><p>SEO-focused titles and tags, thumbnail direction and channel planning. Matrix High School sits at 51,160 subscribers and 1.3 Cr views in 90 days.</p></details>
+    <details><summary><span class="n">03</span>Instagram and Reels</summary><p>Short-form video from idea to edit, shaped around Instagram formats and algorithm trends. Reels past 1 million views, and one past 10 million.</p></details>
+    <details><summary><span class="n">04</span>Competitor analysis</summary><p>Comparison and KPI tracking sheets that show gaps and chances. I also built scraping workflows that watch competitor content and blogs automatically.</p></details>
+    <details><summary><span class="n">05</span>Influencer and Meta Ads</summary><p>Supported influencer marketing and drove online sales through Meta Ads campaigns, with lead generation from coordinated content.</p></details>
+    <details><summary><span class="n">06</span>Community and collaborations</summary><p>Audience engagement, community management, and brand outreach that turned into partnerships for a 35K+ food page.</p></details>
+    <div class="tools" aria-label="Tools"><span>Canva</span><span>CapCut</span><span>Meta Business Suite</span><span>Instagram Insights</span><span>Google Docs</span><span>Blog auditing</span><span>Workflow automation</span></div>
+  </div>
+</div></section>
+
+<style>
+#journey{padding:110px 0 30px}
+.jsum{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:26px}
+.jsum div{border:1px solid var(--line);border-radius:18px;background:var(--ink2);padding:16px 18px}
+.jsum b{display:block;font:800 clamp(34px,5vw,56px) var(--display);font-stretch:80%;line-height:1;color:var(--ember)}
+.jsum span{font-size:14px;color:var(--mute)}
+.gantt{border:1px solid var(--line);border-radius:24px;background:var(--ink2);padding:20px 18px 16px;margin-bottom:22px;overflow-x:auto}
+.gin{min-width:640px}
+.gax{display:grid;grid-template-columns:130px 1fr;font:500 11px var(--mono);color:var(--mute);letter-spacing:.06em;margin-bottom:6px}
+.gax div{position:relative;height:16px}
+.gax div i{position:absolute;font-style:normal;transform:translateX(-50%)}
+.gax div i:last-child{transform:translateX(-100%);white-space:nowrap}
+.grow{display:grid;grid-template-columns:130px 1fr;align-items:center;min-height:30px;border-top:1px solid var(--line)}
+.grow>span{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:10px}
+.gtrack{position:relative;height:30px;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/24 - 1px),rgba(255,255,255,.04) calc(100%/24 - 1px) calc(100%/24))}
+.gbar{position:absolute;top:6px;height:18px;border:0;border-radius:9px;background:var(--ember);cursor:pointer;transition:transform .2s,filter .2s,opacity .3s;padding:0}
+.gbar.t-fulltime{background:linear-gradient(90deg,var(--ember),var(--flame))}
+.gbar.t-freelance{background:var(--ember)}
+.gbar.t-intern{background:var(--paper)}
+.gbar:hover,.gbar.on{transform:scaleY(1.35);filter:brightness(1.15)}
+.gbar.now::after{content:"";position:absolute;right:-3px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--paper);animation:blink 1.4s infinite}
+.jf{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px}
+.jf button{border:1px solid var(--line);background:transparent;color:var(--mute);border-radius:99px;padding:9px 18px;font:500 14px var(--body);cursor:pointer;transition:all .2s}
+.jf button:hover{border-color:var(--ember);color:var(--paper)}
+.jf button.on{background:var(--ember);border-color:var(--ember);color:var(--ink)}
+.tl{position:relative;display:grid;gap:0;--p:0%}
+.tl::before{content:"";position:absolute;left:23px;top:0;bottom:0;width:2px;background:var(--line)}
+.tl::after{content:"";position:absolute;left:23px;top:0;width:2px;height:var(--p);background:linear-gradient(var(--flame),var(--ember));box-shadow:0 0 14px var(--ember)}
+.yr{position:relative;padding:6px 0 18px 64px}
+.yr span{font:800 clamp(26px,3.4vw,40px) var(--display);font-stretch:80%;letter-spacing:-.02em;color:var(--paper)}
+.yr::before{content:"";position:absolute;left:15px;top:14px;width:18px;height:18px;transform:rotate(45deg);background:var(--ember);border-radius:4px}
+.it{position:relative;display:grid;grid-template-columns:48px 1fr;gap:16px;padding:0 0 24px;transition:opacity .3s}
+.it[hidden]{display:none}
+.mono-badge{position:relative;z-index:1;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--ink);border:2px solid var(--line);font:700 14px var(--mono);color:var(--mute);transition:all .4s}
+.it.lit .mono-badge{border-color:var(--ember);color:var(--ember);box-shadow:0 0 0 6px rgba(255,90,31,.12)}
+.jb{border:1px solid var(--line);border-radius:22px;background:var(--ink2);padding:20px 22px 22px;transition:border-color .3s,transform .3s}
+.it:hover .jb,.it.pulse .jb{border-color:var(--ember);transform:translateX(6px)}
+.it.pulse .jb{animation:pl 1s ease-out}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(255,90,31,.6)}100%{box-shadow:0 0 0 24px rgba(255,90,31,0)}}
+.jb .when{font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.jb h3{font-size:clamp(24px,3vw,34px);font-weight:700;margin-top:6px}
+.jb .org{color:var(--ember);font-weight:600;font-size:15px;margin:6px 0 12px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.pill{border-radius:99px;padding:4px 12px;font:600 12px var(--mono);letter-spacing:.04em;border:1px solid var(--line);color:var(--mute)}
+.pill.hl{background:rgba(255,176,32,.12);border-color:transparent;color:var(--flame)}
+.pill.t-fulltime{border-color:var(--ember);color:var(--ember)}
+.jb ul{list-style:none;display:grid;gap:6px;color:#d8cfc2;max-width:64ch;font-size:16px}
+.jb li{padding-left:18px;position:relative}
+.jb li::before{content:"→";position:absolute;left:0;color:var(--flame)}
+.edu{margin-top:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.edu div{border:1px solid var(--line);border-radius:18px;padding:18px;background:var(--ink2)}
+.edu b{display:block;font:700 20px var(--display)}
+.edu span{color:var(--mute);font-size:14px}
+@media (max-width:700px){.jsum{grid-template-columns:1fr 1fr 1fr;gap:8px}.jsum div{padding:12px}.it{grid-template-columns:36px 1fr;gap:10px}.mono-badge{width:36px;height:36px;font-size:11px}.tl::before,.tl::after{left:17px}.yr{padding-left:50px}.yr::before{left:9px}.jb{padding:16px}.edu{grid-template-columns:1fr}}
+</style>
+<section id="journey"><div class="wrap">
+  <div class="head"><h2>The journey so far.</h2><p>From one food page to a 51K-subscriber YouTube channel, in under two years. Tap a bar to jump to that role.</p></div>
+  <div class="jsum"><div><b>8</b><span>roles and projects</span></div><div><b>2</b><span>running right now</span></div><div><b>24</b><span>months, Jan 2025 to Dec 2026</span></div></div>
+  <div class="gantt"><div class="gin"><div class="gax"><span></span><div><i style="left:0%">JAN 25</i><i style="left:33.3%">MAY 25</i><i style="left:66.6%">SEP 25</i><i style="left:100%">DEC 26</i></div></div><div id="gb2"></div></div></div>
+  <div class="jf" role="group" aria-label="Filter roles"><button type="button" class="on" data-f="all">All</button><button type="button" data-f="Full-time">Full-time</button><button type="button" data-f="Freelance">Freelance</button><button type="button" data-f="Intern">Internship</button></div>
+  <div class="tl" id="tl">
+    <div class="yr" data-g="now"><span>Running right now</span></div>
+    <article class="it jcard" data-type="Full-time" data-start="2026-09" data-end="2026-12" data-name="Matrix Academy" id="r-ma">
+      <div class="mono-badge" aria-hidden="true">MA</div>
+      <div class="jb"><div class="when">Sep 2026 to now</div>
+        <h3>Content Manager</h3><div class="org">Matrix Academy · Jaipur</div>
+        <div class="pills"><span class="pill t-fulltime">Full-time</span><span class="pill hl">200+ ideas · 51K-sub channel</span></div>
+        <ul><li>Lead YouTube and Instagram planning around audience needs and growth goals.</li><li>Keep comparison and KPI sheets that reveal competitor gaps.</li><li>Write SEO-focused YouTube titles, tags, thumbnail direction and blog content.</li><li>Built a content bank of 200+ ideas, plus scraping workflows that track competitor content and blogs.</li></ul></div>
+    </article>
+    <article class="it jcard" data-type="Freelance" data-start="2026-01" data-end="2026-12" data-name="ShreeGovindDevjiWale" id="r-sg">
+      <div class="mono-badge" aria-hidden="true">SG</div>
+      <div class="jb"><div class="when">Jan 2026 to now</div>
+        <h3>Social Media Content Manager</h3><div class="org">ShreeGovindDevjiWale (unofficial Instagram account) · Jaipur</div>
+        <div class="pills"><span class="pill t-freelance">Freelance</span><span class="pill hl">386K follower account</span></div>
+        <ul><li>Run the account from ideas and calendar to publishing and performance review.</li><li>Oversee uploads and read performance to guide the next posts.</li></ul></div>
+    </article>
+    <div class="yr" data-g="2026"><span>Earlier in 2026</span></div>
+    <article class="it jcard" data-type="Freelance" data-start="2026-08" data-end="2026-11" data-name="Vistora" id="r-vi">
+      <div class="mono-badge" aria-hidden="true">VI</div>
+      <div class="jb"><div class="when">Aug to Nov 2026</div>
+        <h3>Social Media Executive</h3><div class="org">Vistora · Jaipur</div>
+        <div class="pills"><span class="pill t-freelance">Freelance</span><span class="pill hl">10M+ view Reel</span></div>
+        <ul><li>Worked with a cinematography page for weddings and hospitality to open shoot chances with an agency.</li><li>Created a Reel that crossed 10 million views.</li></ul></div>
+    </article>
+    <article class="it jcard" data-type="Full-time" data-start="2026-02" data-end="2026-09" data-name="SORT" id="r-so">
+      <div class="mono-badge" aria-hidden="true">SO</div>
+      <div class="jb"><div class="when">Feb to Sep 2026</div>
+        <h3>Social Media Manager</h3><div class="org">SORT · Mansarovar, Jaipur</div>
+        <div class="pills"><span class="pill t-fulltime">Full-time</span><span class="pill hl">Meta Ads to online sales</span></div>
+        <ul><li>Managed planning, publishing and engagement to lift brand visibility.</li><li>Supported influencer marketing and drove online sales with Meta Ads.</li></ul></div>
+    </article>
+    <article class="it jcard" data-type="Intern" data-start="2025-11" data-end="2026-02" data-name="Invocob Enterprise" id="r-in">
+      <div class="mono-badge" aria-hidden="true">IN</div>
+      <div class="jb"><div class="when">Nov 2025 to Feb 2026</div>
+        <h3>Social Media Manager, Videographer and Editor</h3><div class="org">Invocob Enterprise · Jaipur</div>
+        <div class="pills"><span class="pill t-intern">Intern</span><span class="pill hl">Podcast shoots</span></div>
+        <ul><li>Worked with a digital marketing agency to plan and shoot podcast episodes, including scripts.</li><li>Supported lead generation through coordinated content and campaigns.</li></ul></div>
+    </article>
+    <div class="yr" data-g="2025"><span>2025</span></div>
+    <article class="it jcard" data-type="Freelance" data-start="2025-01" data-end="2025-08" data-name="Jaipur Food Fantasy" id="r-jf">
+      <div class="mono-badge" aria-hidden="true">JF</div>
+      <div class="jb"><div class="when">Jan to Aug 2025</div>
+        <h3>Social Media and Content Creator</h3><div class="org">Jaipur Food Fantasy · Jaipur</div>
+        <div class="pills"><span class="pill t-freelance">Freelance</span><span class="pill hl">35K+ follower page</span></div>
+        <ul><li>Handled Instagram and YouTube strategy, production and editing for a brand with 35K+ followers.</li><li>Approached brands and built collaborations to widen the page's partnerships.</li></ul></div>
+    </article>
+    <article class="it jcard" data-type="Freelance" data-start="2025-01" data-end="2025-08" data-name="Pav Bhaji FR" id="r-pb">
+      <div class="mono-badge" aria-hidden="true">PB</div>
+      <div class="jb"><div class="when">Jan to Aug 2025</div>
+        <h3>Content Creator</h3><div class="org">Pav Bhaji FR · Jaipur</div>
+        <div class="pills"><span class="pill t-freelance">Freelance</span><span class="pill hl">1M+ view Reels</span></div>
+        <ul><li>Planned strategy and produced shoots, edits and Reels for a page with 2.6K+ followers.</li><li>Matched regular content to Instagram formats and trends. Multiple Reels crossed 1 million views.</li></ul></div>
+    </article>
+    <article class="it jcard" data-type="Freelance" data-start="2025-01" data-end="2025-08" data-name="Banjaaraahi" id="r-bj">
+      <div class="mono-badge" aria-hidden="true">BJ</div>
+      <div class="jb"><div class="when">Jan to Aug 2025</div>
+        <h3>Blogger and Community Manager</h3><div class="org">Banjaaraahi, Jaipur travel and trekking community</div>
+        <div class="pills"><span class="pill t-freelance">Freelance</span><span class="pill hl">Blog + community</span></div>
+        <ul><li>Created blog and social content, and supported community management, engagement and lead generation.</li></ul></div>
+    </article>
+  </div>
+  <div class="edu"><div><b>BBA</b><span>Pursuing</span></div><div><b>Class XII, CBSE (PCM)</b><span>68.8%</span></div><div><b>Class X, CBSE</b><span>84.4%</span></div></div>
+</div></section>
+
+<style>
+#contact{padding:120px 0 50px;text-align:center;position:relative;isolation:isolate;overflow:hidden}
+#contact::before{content:"";position:absolute;z-index:-1;left:50%;bottom:-30%;width:90vw;max-width:1000px;aspect-ratio:1;transform:translateX(-50%);background:radial-gradient(circle,rgba(255,90,31,.45),rgba(255,90,31,0) 65%)}
+#contact h2{font-size:clamp(48px,11vw,170px);font-weight:800;font-stretch:78%;line-height:.88}
+#contact h2 span{color:var(--ember)}
+#contact .mail{display:inline-block;margin:34px 0 8px;font:700 clamp(20px,3.6vw,40px) var(--display);text-decoration:none;border-bottom:3px solid var(--ember);padding-bottom:4px;word-break:break-all;transition:color .2s}
+#contact .mail:hover{color:var(--flame)}
+#contact .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:22px}
+#contact .ph{font:500 18px var(--mono);margin-top:12px;color:#d8cfc2}
+footer{padding:36px 0 44px;text-align:center;color:var(--mute);font-size:13px}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,40px);opacity:0;background:var(--paper);color:var(--ink);padding:11px 20px;border-radius:99px;font:600 14px var(--body);z-index:90;transition:.3s}
+#toast.on{transform:translate(-50%,0);opacity:1}
+</style>
+<section id="contact"><div class="wrap">
+  <span class="mono">Got a page that needs to grow?</span>
+  <h2 style="margin-top:14px">Let's make it <span>go viral</span> on purpose.</h2>
+  <a class="mail" href="mailto:dhruvsinghbhakuni8@gmail.com">dhruvsinghbhakuni8@gmail.com</a>
+  <div class="ph">+91 92568 95061 · Jaipur, Rajasthan</div>
+  <div class="row"><button class="btn" type="button" data-copy="dhruvsinghbhakuni8@gmail.com">Copy email</button><button class="btn ghost" type="button" data-copy="9256895061">Copy phone number</button></div>
+</div></section>
+<footer><div class="wrap">© 2026 Dhruv Singh Bhakuni. Numbers shown are from YouTube Studio and Instagram Insights screenshots taken in December 2026.</div></footer>
+<style>
+#vibe{position:fixed;left:14px;bottom:14px;z-index:55;display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:99px;background:rgba(23,21,19,.88);backdrop-filter:blur(8px)}
+#vibe span{font:500 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+#vibe button{width:22px;height:22px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:transform .2s}
+#vibe button:hover{transform:scale(1.25)}
+#vibe button.on{border-color:var(--paper)}
+@media (max-width:520px){#vibe span{display:none}}
+</style>
+<div id="vibe" role="group" aria-label="Page colour"><span>Vibe</span>
+  <button type="button" aria-label="Ember" data-a="#ff5a1f" data-b="#ffb020" style="background:#ff5a1f" class="on"></button>
+  <button type="button" aria-label="Lime" data-a="#b6f23a" data-b="#f2ff7a" style="background:#b6f23a"></button>
+  <button type="button" aria-label="Pink" data-a="#ff3d8b" data-b="#ffb3d1" style="background:#ff3d8b"></button>
+  <button type="button" aria-label="Cyan" data-a="#27d3ff" data-b="#9bf0ff" style="background:#27d3ff"></button>
+  <button type="button" aria-label="Violet" data-a="#9b7bff" data-b="#d8c8ff" style="background:#9b7bff"></button>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+
+  /* scroll progress */
+  var prog=$('#prog');
+  function onScroll(){var h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'}
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  /* rotating hero phrase */
+  var words=['stop scrolling.','hit follow.','watch till the end.','share it twice.','remember the page.'],wi=0,rot=$('#rot');
+  setInterval(function(){wi=(wi+1)%words.length;rot.textContent=words[wi]},2600);
+
+  /* marquee */
+  var items=['Instagram','YouTube','Reels','SEO content','Meta Ads','Competitor analysis','Content calendars','Thumbnails','Community','Lead generation'],h='';
+  for(var r=0;r<2;r++)items.forEach(function(t){h+='<span>'+t+' ✦</span>'});
+  $('#tr').innerHTML=h+h;
+
+  /* count up (final text is already in the HTML) */
+  function fmt(v,d,i){return d?v.toFixed(d):Math.round(v).toLocaleString(i?'en-US':'en-IN')}
+  var co=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return;co.unobserve(e.target);
+    var el=e.target,to=parseFloat(el.dataset.to),d=parseInt(el.dataset.dec||0,10),it=!!el.dataset.intl,t0=performance.now(),dur=1600;
+    (function step(t){var p=Math.min(1,(t-t0)/dur),k=1-Math.pow(1-p,4);el.textContent=fmt(to*k,d,it);if(p<1)requestAnimationFrame(step);else el.textContent=fmt(to,d,it)})(t0);
+  })},{threshold:.6});
+  $$('[data-to]').forEach(function(el){co.observe(el)});
+
+  var sp=$('#spike'),so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){sp.classList.add('go');so.disconnect()}})},{threshold:.4});so.observe(sp);
+
+  /* work scroller */
+  var sc=$('#sc');
+  function step(dir){var c=$('.card',sc);sc.scrollBy({left:dir*(c.getBoundingClientRect().width+18),behavior:'smooth'})}
+  $('#prev').onclick=function(){step(-1)};$('#next').onclick=function(){step(1)};
+  sc.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){step(1);e.preventDefault()}if(e.key==='ArrowLeft'){step(-1);e.preventDefault()}});
+  var down=false,sx=0,sl=0,moved=false;
+  sc.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;down=true;moved=false;sx=e.clientX;sl=sc.scrollLeft});
+  addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-sx;if(Math.abs(dx)>6){moved=true;sc.style.scrollSnapType='none';sc.scrollLeft=sl-dx}});
+  addEventListener('pointerup',function(){if(down){down=false;sc.style.scrollSnapType=''}});
+  $$('.card',sc).forEach(function(c){
+    c.addEventListener('mousemove',function(e){var b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;c.style.transform='perspective(900px) rotateY('+(x*7)+'deg) rotateX('+(-y*7)+'deg)'});
+    c.addEventListener('mouseleave',function(){c.style.transform=''});
+    c.addEventListener('click',function(){if(moved){moved=false;return}openLb(c)});
+  });
+
+  /* lightbox */
+  var lb=$('#lb'),lbi=$('#lbi'),lbc=$('#lbc');
+  function openLb(c){lbi.innerHTML='';c.dataset.imgs.split(',').forEach(function(s){var i=new Image();i.src=s;i.alt=c.dataset.cap;lbi.appendChild(i)});lbc.textContent=c.dataset.cap;lb.classList.add('on');$('#lbx').focus()}
+  function closeLb(){lb.classList.remove('on')}
+  $('#lbx').onclick=closeLb;lb.addEventListener('click',function(e){if(e.target===lb)closeLb()});
+  addEventListener('keydown',function(e){if(e.key==='Escape')closeLb()});
+
+  /* copy buttons */
+  var toast=$('#toast'),tt;
+  function say(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},1800)}
+  $$('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
+    var v=b.dataset.copy;
+    try{navigator.clipboard.writeText(v).then(function(){say('Copied '+v)},function(){say(v)})}catch(e){say(v)}
+  })});
+
+
+  /* hero spotlight */
+  var hero=$('.hero');hero.addEventListener('pointermove',function(e){var b=hero.getBoundingClientRect();hero.style.setProperty('--mx',(e.clientX-b.left)+'px');hero.style.setProperty('--my',(e.clientY-b.top)+'px')});
+
+  /* story mode */
+  var st=$('#story'),sl=$$('.sl',st),bars=$$('.bars i',st),pic=$('img',st),cap=$('.cap',st),si=0,stT,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function showStory(i){si=(i+4)%4;bars.forEach(function(b,k){b.className=k<si?'done':(k===si?'cur':'')});sl.forEach(function(x,k){x.classList.toggle('on',k===si-1)});pic.style.visibility=cap.style.visibility=si===0?'visible':'hidden';clearTimeout(stT);if(!still)stT=setTimeout(function(){showStory(si+1)},4500)}
+  st.addEventListener('click',function(e){var b=st.getBoundingClientRect();showStory(e.clientX-b.left<b.width*.3?si-1:si+1)});
+  if(!still)stT=setTimeout(function(){showStory(1)},4500);
+
+  /* spike scrubber */
+  var P=[[40,199],[320,199],[500,198],[512,196],[530,20],[546,168],[562,190],[580,195],[610,197]],svg=$('#spike svg'),scl=$('#scl'),scd=$('#scd'),sct=$('#sct'),scr=$('#scr');
+  function yAt(x){for(var i=1;i<P.length;i++){if(x<=P[i][0]){var a=P[i-1],b=P[i],k=(x-a[0])/(b[0]-a[0]);return a[1]+(b[1]-a[1])*k}}return P[P.length-1][1]}
+  function scrub(e){var b=svg.getBoundingClientRect(),x=Math.max(40,Math.min(610,(e.clientX-b.left)/b.width*620)),y=yAt(x),v=Math.max(0,(200-y)/180*86),d=new Date(2026,10,15+Math.round((x-40)/570*29)),m=d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+    scl.setAttribute('x1',x);scl.setAttribute('x2',x);scd.setAttribute('cx',x);scd.setAttribute('cy',y);sct.setAttribute('x',Math.min(x+8,470));sct.textContent=m+' · about '+(v<1?'under 1':Math.round(v))+'L views';[scl,scd,sct].forEach(function(n){n.setAttribute('opacity',1)})}
+  scr.addEventListener('pointermove',scrub);scr.addEventListener('pointerdown',scrub);
+  scr.addEventListener('pointerleave',function(){[scl,scd,sct].forEach(function(n){n.setAttribute('opacity',0)})});
+
+  /* vistora phone */
+  var D=[['Views · last 30 days','11,589,504','+526.7% vs 14 Nov','Total views on the Vistora account in 30 days. That is about 1.16 Cr.'],
+    ['Viewers · last 30 days','7,501,840','+539.3% vs 14 Nov','Unique accounts that watched. About 75 lakh people saw the page in a month.'],
+    ['Followers','23K+','+60.5% vs 14 Nov','Follower count grew by more than half in the same 30 days. The last digit is cut off in the screenshot, so I show 23K+.'],
+    ['The spike','~86L','peak day','Almost everything arrived in early December. The graph axis tops out at 86L, and the peak day reaches it before dropping fast.'],
+    ['Reels','1.2 Cr','of all views','Reels did nearly all the work. Stories had 8.1K views, Posts 1.9K, Live videos 0.']];
+  var pins=$$('.pin'),tabs=$$('#vt button');
+  function pick(k){pins.forEach(function(x,i){x.classList.toggle('on',i===k)});tabs.forEach(function(x,i){x.classList.toggle('on',i===k)});var d=D[k];$('#pk').textContent=d[0];$('#pb').textContent=d[1];$('#pd').textContent=d[2];$('#pp').textContent=d[3]}
+  pins.concat(tabs).forEach(function(x){x.addEventListener('click',function(){pick(+x.dataset.k)})});
+  var ph=$('#phone');
+  ph.addEventListener('mousemove',function(e){var b=ph.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;ph.style.transform='perspective(1000px) rotateY('+(x*14)+'deg) rotateX('+(-y*10)+'deg)'});
+  ph.addEventListener('mouseleave',function(){ph.style.transform=''});
+
+  /* hook machine */
+  var H=[['Kota vs Sikar कौन है Best?','Best Coachings In Sikar · YouTube',478],['Top 5 NEET Coaching Institutes in Sikar','Best Coachings In Sikar · YouTube',87],['Sikar में Best Faculty किसके पास है?','Best Coachings In Sikar · YouTube',38],['Best 3 Boarding Schools in Sikar','Good Schools in Rajasthan · YouTube',88],['Best CBSE Schools in Sikar 2026-27','Good Schools in Rajasthan · YouTube',50],['Best Schools for Sports in Sikar','Good Schools in Rajasthan · YouTube',8]],hi=0,busy=false;
+  function setHook(x){$('#ht').textContent=x[0];$('#hc').textContent=x[1];$('#hw').textContent=x[2];$('#hbar').style.setProperty('--w',Math.max(3,x[2]/478*100)+'%')}
+  $('#pull').addEventListener('click',function(){if(busy)return;busy=true;var n=0,t=$('#ht');t.classList.add('spin');var iv=setInterval(function(){setHook(H[Math.floor(Math.random()*H.length)]);if(++n>11){clearInterval(iv);hi=(hi+1+Math.floor(Math.random()*(H.length-1)))%H.length;setHook(H[hi]);t.classList.remove('spin');busy=false}},85)});
+
+  /* burst */
+  function burst(el){var b=el.getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2;for(var i=0;i<18;i++){var d=document.createElement('i');d.style.cssText='position:fixed;left:'+cx+'px;top:'+cy+'px;width:8px;height:8px;border-radius:50%;background:'+(i%2?'#ff5a1f':'#ffb020')+';pointer-events:none;z-index:95';document.body.appendChild(d);var a=Math.PI*2*i/18,r=60+Math.random()*70;d.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:'translate('+Math.cos(a)*r+'px,'+Math.sin(a)*r+'px) scale(.2)',opacity:0}],{duration:700,easing:'cubic-bezier(.2,.8,.2,1)'}).onfinish=(function(n){return function(){n.remove()}})(d)}}
+  $$('[data-copy]').forEach(function(b){b.addEventListener('click',function(){burst(b)})});
+
+  /* vibe picker */
+  $$('#vibe button').forEach(function(b){b.addEventListener('click',function(){var rt=document.documentElement.style;rt.setProperty('--ember',b.dataset.a);rt.setProperty('--flame',b.dataset.b);$$('#vibe button').forEach(function(x){x.classList.toggle('on',x===b)});say('Page colour changed')})});
+
+  /* feed canvas: cards keep scrolling until the cursor stops them */
+  (function(){
+    var cv=$('#feed'),cx=cv.getContext('2d'),W=0,Hh=0,mx=-999,my=-999,cards=[],run=true,dpr=Math.min(2,devicePixelRatio||1);
+    function size(){var b=hero.getBoundingClientRect();W=b.width;Hh=b.height;cv.width=W*dpr;cv.height=Hh*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+      var n=Math.round(Math.min(90,W/14));cards=[];for(var i=0;i<n;i++){var w=16+Math.random()*20;cards.push({x:Math.random()*W,y:Math.random()*Hh,w:w,h:w*1.75,v:.35+Math.random()*1.1,g:0})}}
+    function rr(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath()}
+    function draw(){
+      var cs=getComputedStyle(document.documentElement),em=cs.getPropertyValue('--ember').trim()||'#ff5a1f';
+      cx.clearRect(0,0,W,Hh);
+      cards.forEach(function(c){
+        var dx=c.x+c.w/2-mx,dy=c.y+c.h/2-my,d=Math.sqrt(dx*dx+dy*dy),near=d<150?1-d/150:0;
+        c.g+=(near-c.g)*.12;
+        if(!still)c.y+=c.v*(1-c.g*.98);
+        if(c.y>Hh+10){c.y=-c.h-10;c.x=Math.random()*W}
+        cx.globalAlpha=.1+c.g*.9;cx.lineWidth=1+c.g;
+        cx.strokeStyle=c.g>.05?em:'#f4ece0';cx.fillStyle=c.g>.05?em:'#f4ece0';
+        var s=1+c.g*.25;rr(c.x-c.w*(s-1)/2,c.y-c.h*(s-1)/2,c.w*s,c.h*s,5);
+        if(c.g>.3){cx.globalAlpha=c.g*.22;cx.fill();cx.globalAlpha=.4+c.g*.6}cx.stroke();
+      });cx.globalAlpha=1;
+      if(run)requestAnimationFrame(draw);
+    }
+    hero.addEventListener('pointermove',function(e){var b=hero.getBoundingClientRect();mx=e.clientX-b.left;my=e.clientY-b.top});
+    hero.addEventListener('pointerleave',function(){mx=my=-999});
+    new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v&&!run){run=true;draw()}run=v},{threshold:0}).observe(hero);
+    addEventListener('resize',size);size();draw();
+  })();
+
+  /* go viral game */
+  (function(){
+    var g=$('#game'),gc=$('#gc'),gb=$('#gb'),gm=$('#gm'),post=$('#post'),stage=$('#stage'),tot=0,combo=1,last=0,GOAL=13000000;
+    function render(){gc.textContent=tot.toLocaleString('en-IN');gb.style.width=Math.min(100,tot/GOAL*100)+'%';gm.textContent='Combo x'+combo;
+      $$('.ms div',g).forEach(function(d){d.classList.toggle('on',tot>=+d.dataset.at)});
+      if(tot>=GOAL&&!g.classList.contains('done')){g.classList.add('done');burst(post)}}
+    function hit(e){
+      var now=performance.now();combo=(now-last<650)?Math.min(8,combo+1):1;last=now;
+      var add=Math.round((18000+Math.random()*60000)*combo);tot=Math.min(GOAL,tot+add);render();
+      post.classList.add('hit');setTimeout(function(){post.classList.remove('hit')},70);
+      var f=document.createElement('span');f.className='fl';f.textContent='+'+(add>=100000?(add/100000).toFixed(1)+'L':Math.round(add/1000)+'K');
+      f.style.left=(30+Math.random()*40)+'%';f.style.top='38%';stage.appendChild(f);
+      if(!still)f.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(-110px)',opacity:0}],{duration:900,easing:'ease-out'}).onfinish=function(){f.remove()};else setTimeout(function(){f.remove()},600);
+    }
+    post.addEventListener('click',hit);
+    $('#greset').addEventListener('click',function(){tot=0;combo=1;g.classList.remove('done');render()});
+    render();
+  })();
+
+  /* journey */
+  (function(){
+    var cards=$$('.jcard'),gb=$('#gb2'),tl=$('#tl'),MON=24;
+    function mi(v){var a=v.split('-');return (+a[0]-2025)*12+(+a[1]-1)}
+    cards.forEach(function(c){
+      var st=mi(c.dataset.start),en=mi(c.dataset.end)+1,row=document.createElement('div');row.className='grow';
+      row.innerHTML='<span>'+c.dataset.name+'</span><div class="gtrack"></div>';
+      var b=document.createElement('button');b.type='button';b.className='gbar t-'+c.dataset.type.toLowerCase().replace('-','')+(c.dataset.end==='2026-12'?' now':'');
+      b.style.left=(st/MON*100)+'%';b.style.width=((en-st)/MON*100)+'%';b.setAttribute('aria-label',c.dataset.name+', '+c.dataset.type);
+      b.addEventListener('click',function(){c.scrollIntoView({behavior:'smooth',block:'center'});c.classList.remove('pulse');void c.offsetWidth;c.classList.add('pulse');$$('.gbar').forEach(function(x){x.classList.toggle('on',x===b)})});
+      $('.gtrack',row).appendChild(b);row.dataset.type=c.dataset.type;gb.appendChild(row);
+    });
+    $$('.jf button').forEach(function(f){f.addEventListener('click',function(){
+      $$('.jf button').forEach(function(x){x.classList.toggle('on',x===f)});
+      var v=f.dataset.f;cards.forEach(function(c){c.hidden=!(v==='all'||c.dataset.type===v)});
+      $$('.grow',gb).forEach(function(r){r.style.display=(v==='all'||r.dataset.type===v)?'':'none'});
+      $$('.yr').forEach(function(y){var any=false,n=y.nextElementSibling;while(n&&!n.classList.contains('yr')){if(n.classList&&n.classList.contains('jcard')&&!n.hidden)any=true;n=n.nextElementSibling}y.style.display=any?'':'none'});
+      onTl();
+    })});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('lit',e.isIntersecting)})},{rootMargin:'-35% 0px -35% 0px'});
+    cards.forEach(function(c){io.observe(c)});
+    function onTl(){var b=tl.getBoundingClientRect(),y=innerHeight*.5;tl.style.setProperty('--p',Math.max(0,Math.min(b.height,y-b.top))+'px')}
+    addEventListener('scroll',onTl,{passive:true});addEventListener('resize',onTl);onTl();
+  })();
+
+  /* custom cursor */
+  if(matchMedia('(pointer:fine)').matches){
+    var cur=$('#cur'),lab=$('span',cur);document.body.classList.add('has-cur');
+    addEventListener('mousemove',function(e){cur.style.transform='translate('+(e.clientX-7)+'px,'+(e.clientY-7)+'px)'});
+    document.addEventListener('mouseover',function(e){var c=e.target.closest&&e.target.closest('.card');cur.classList.toggle('big',!!c);lab.textContent=c?'OPEN':''});
+  }
+})();
+</script>
+</body>
+</html>
