@@ -3,8 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dhruv Singh Bhakuni portfolio</title>
-<meta name="claude:search" content="Dark, orange-accented personal portfolio site of a social media and content manager from Jaipur. Scroll through live-counting stats, a views spike chart, a swipeable gallery of real YouTube and Instagram Insights screenshots, services, an experience timeline and contact details. Also known as a social media manager portfolio, creator resume site or personal landing page.">
+<title>Dhruv Singh Bhakuni — Social Media &amp; Content Manager</title>
+<meta name="description" content="Personal portfolio of Dhruv Singh Bhakuni, Social Media &amp; Content Manager from Jaipur. 10M+ Reel views, 386K+ followers managed, and 1.3 Cr YouTube views in 90 days.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dhruv Singh Bhakuni — Social Media &amp; Content Manager">
+<meta property="og:description" content="Reels past 10M+ views, 386K followers managed, and 1.3 Cr YouTube views in 90 days. Real YouTube Studio and Instagram Insights receipts.">
+<meta property="og:url" content="https://dhhrvv.github.io/">
+<meta property="og:image" content="https://dhhrvv.github.io/assets/dhruv.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dhruv Singh Bhakuni — Social Media &amp; Content Manager">
+<meta name="twitter:description" content="Reels past 10M+ views, 386K followers managed, and 1.3 Cr YouTube views in 90 days.">
+<meta name="twitter:image" content="https://dhhrvv.github.io/assets/dhruv.jpg">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230e0d0c'/%3E%3Ctext x='10' y='44' font-family='system-ui,sans-serif' font-weight='800' font-size='26' fill='%23f4ece0'%3EDSB%3C/text%3E%3Ccircle cx='54' cy='41' r='4' fill='%23ff5a1f'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -36,23 +46,25 @@ img{max-width:100%;display:block}
 #cur span{position:absolute;inset:0;display:grid;place-items:center;font:600 11px var(--mono);color:var(--ink);opacity:0;letter-spacing:.06em}
 #cur.big{width:84px;height:84px;margin:-35px 0 0 -35px;background:var(--flame);mix-blend-mode:normal}
 #cur.big span{opacity:1}
-@media (pointer:fine){#cur{display:block}body.has-cur,body.has-cur a,body.has-cur button,body.has-cur summary{cursor:none}}
+@media (pointer:fine){#cur{display:block}}
 nav{position:sticky;top:12px;z-index:50;margin-top:12px}
-nav .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 18px;border:1px solid var(--line);border-radius:99px;background:rgba(23,21,19,.82);backdrop-filter:blur(10px)}
+nav .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 18px;border:1px solid var(--line);border-radius:99px;background:rgba(23,21,19,.82);backdrop-filter:blur(10px);position:relative}
 nav b{font:800 20px var(--display);letter-spacing:-.03em}
 nav b i{color:var(--ember);font-style:normal}
 nav ul{display:flex;gap:22px;list-style:none;font-size:14px}
 nav ul a{text-decoration:none;color:var(--mute);transition:color .2s}
 nav ul a:hover{color:var(--paper)}
+nav .mnav{display:none;background:transparent;border:1px solid var(--line);color:var(--paper);border-radius:99px;padding:7px 14px;font:600 13px var(--body);cursor:pointer}
 .btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:99px;padding:11px 20px;font:600 14px var(--body);background:var(--ember);color:var(--ink);text-decoration:none;cursor:pointer;transition:transform .2s,background .2s}
 .btn:hover{transform:translateY(-2px) rotate(-1deg);background:var(--flame)}
 .btn.ghost{background:transparent;color:var(--paper);border:1px solid var(--line)}
 .btn.ghost:hover{border-color:var(--ember);background:transparent}
-@media (max-width:720px){nav ul{display:none}}
+@media (max-width:720px){nav .mnav{display:inline-flex;margin-left:auto}nav ul{display:none;position:absolute;left:0;right:0;top:calc(100% + 8px);flex-direction:column;gap:0;padding:8px;border:1px solid var(--line);border-radius:20px;background:rgba(23,21,19,.96);backdrop-filter:blur(12px)}nav ul.open{display:flex}nav ul a{display:block;padding:10px 14px;border-radius:12px}nav ul a:hover{background:rgba(255,255,255,.05)}}
 </style>
 <nav><div class="wrap"><div class="bar">
   <b>DSB<i>.</i></b>
-  <ul><li><a href="#numbers" rel="noreferrer nofollow">Numbers</a></li><li><a href="#vistora" rel="noreferrer nofollow">Spotlight</a></li><li><a href="#work" rel="noreferrer nofollow">Work</a></li><li><a href="#hooks" rel="noreferrer nofollow">Hooks</a></li><li><a href="#craft" rel="noreferrer nofollow">Craft</a></li><li><a href="#journey" rel="noreferrer nofollow">Journey</a></li></ul>
+  <button class="mnav" type="button" id="mnav" aria-expanded="false" aria-controls="nlist">Menu</button>
+  <ul id="nlist"><li><a href="#numbers" rel="noreferrer nofollow">Numbers</a></li><li><a href="#vistora" rel="noreferrer nofollow">Spotlight</a></li><li><a href="#work" rel="noreferrer nofollow">Work</a></li><li><a href="#hooks" rel="noreferrer nofollow">Hooks</a></li><li><a href="#craft" rel="noreferrer nofollow">Craft</a></li><li><a href="#journey" rel="noreferrer nofollow">Journey</a></li></ul>
   <a class="btn" href="#contact" rel="noreferrer nofollow">Let's talk</a>
 </div></div></nav>
 
@@ -104,9 +116,9 @@ nav ul a:hover{color:var(--paper)}
   <div>
     <span class="mono">Social media &amp; content manager · Jaipur, Rajasthan</span>
     <h1>I make people <em id="rot">stop scrolling.</em></h1>
-    <p class="lead">Hi, I'm Dhruv.  I plan, shoot and grow YouTube and Instagram content for education, food, travel and lifestyle brands. Reels past 10 million views, one account at 386K followers, and a content bank of 200+ ideas that never runs dry.</p>
-    <p class="mono" style="margin-top:16px;color:var(--flame)">Every falling card is a feed. Move your mouse or finger to make it stop.</p>
+    <p class="lead">Hi, I'm Dhruv. I plan, shoot and grow YouTube and Instagram content for education, food, travel and lifestyle brands. Reels past 10 million views, one account at 386K followers, and a content bank of 200+ ideas that never runs dry.</p>
     <div class="cta"><a class="btn" href="#work" rel="noreferrer nofollow">See the receipts</a><button class="btn ghost" type="button" data-copy="dhruvsinghbhakuni8@gmail.com">Copy my email</button></div>
+    <p class="mono" style="margin-top:14px;font-size:11px;color:var(--mute)">Tip: Move your mouse or finger to pause the falling feed cards.</p>
   </div>
   <div class="story" id="story" title="Tap for the next story">
     <div class="in">
@@ -446,7 +458,7 @@ details p{padding:0 4px 24px 48px;color:#d8cfc2;max-width:58ch}
 <section id="journey"><div class="wrap">
   <div class="head"><h2>The journey so far.</h2><p>From one food page to a 51K-subscriber YouTube channel, in under two years. Tap a bar to jump to that role.</p></div>
   <div class="jsum"><div><b>8</b><span>roles and projects</span></div><div><b>2</b><span>running right now</span></div><div><b>24</b><span>months, Jan 2025 to Dec 2026</span></div></div>
-  <div class="gantt"><div class="gin"><div class="gax"><span></span><div><i style="left:0%">JAN 25</i><i style="left:33.3%">MAY 25</i><i style="left:66.6%">SEP 25</i><i style="left:100%">DEC 26</i></div></div><div id="gb2"></div></div></div>
+  <div class="gantt"><div class="gin"><div class="gax"><span></span><div><i style="left:0%">JAN 25</i><i style="left:33.3%">SEP 25</i><i style="left:66.6%">MAY 26</i><i style="left:100%">DEC 26</i></div></div><div id="gb2"></div></div></div>
   <div class="jf" role="group" aria-label="Filter roles"><button type="button" class="on" data-f="all">All</button><button type="button" data-f="Full-time">Full-time</button><button type="button" data-f="Freelance">Freelance</button><button type="button" data-f="Intern">Internship</button></div>
   <div class="tl" id="tl">
     <div class="yr" data-g="now"><span>Running right now</span></div>
@@ -722,6 +734,13 @@ footer{padding:36px 0 44px;text-align:center;color:var(--mute);font-size:13px}
     function onTl(){var b=tl.getBoundingClientRect(),y=innerHeight*.5;tl.style.setProperty('--p',Math.max(0,Math.min(b.height,y-b.top))+'px')}
     addEventListener('scroll',onTl,{passive:true});addEventListener('resize',onTl);onTl();
   })();
+
+  /* mobile nav */
+  var mn=$('#mnav'),nl=$('#nlist');
+  if(mn&&nl){
+    mn.addEventListener('click',function(){var o=nl.classList.toggle('open');mn.setAttribute('aria-expanded',o?'true':'false')});
+    $$('a',nl).forEach(function(a){a.addEventListener('click',function(){nl.classList.remove('open');mn.setAttribute('aria-expanded','false')})});
+  }
 
   /* custom cursor */
   if(matchMedia('(pointer:fine)').matches){
