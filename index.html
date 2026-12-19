@@ -72,7 +72,7 @@ nav .mnav{display:none;background:transparent;border:1px solid var(--paper-line)
 .btn.ghost:hover{border-color:var(--ink);background:transparent;color:var(--ink)}
 @media (max-width:780px){
   nav .mnav{display:inline-flex;margin-left:auto}
-  nav ul{display:none;position:absolute;left:0;right:0;top:calc(100% + 8px);flex-direction:column;gap:0;padding:8px;border:1px solid var(--paper-line);border-radius:18px;background:rgba(246,241,231,.98);backdrop-filter:blur(14px)}
+  nav ul{display:none;position:absolute;left:0;right:0;top:calc(100% + 8px);flex-direction:column;gap:0;padding:8px;border:1px solid var(--paper-line);border-radius:18px;background:var(--paper);box-shadow:0 16px 40px rgba(20,18,16,.14)}
   nav ul.open{display:flex}
   nav ul a{display:block;padding:10px 14px;border-radius:10px}
   nav ul a:hover{background:var(--paper-card)}
@@ -438,7 +438,7 @@ footer{padding:30px 0 40px;text-align:center;color:var(--ink-mute);font-size:13p
       </article>
       <article class="rcard">
         <div class="rbox">
-          <video src="assets/videos/concept-6.mp4#t=0.2" muted playsinline loop preload="metadata"></video>
+          <video src="assets/videos/concept-6.mp4#t=1.0" muted playsinline loop preload="metadata"></video>
           <div class="rtop"><span class="rbadge">06 / Concept</span><button class="rexp" type="button" data-vsrc="assets/videos/concept-6.mp4" data-vcap="Concept 06 · Short-form Reel" aria-label="Open Concept 06 in full player">⤢</button></div>
           <button class="rplay" type="button" aria-label="Play Concept 06"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
           <div class="rbot"><div><span>Short-form Reel</span><h3>Concept 06</h3></div><button class="rmute" type="button">Sound: Off</button></div>
