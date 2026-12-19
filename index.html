@@ -298,6 +298,9 @@ details p{padding:0 4px 22px 46px;color:#3d3731;max-width:58ch}
 footer{padding:30px 0 40px;text-align:center;color:var(--ink-mute);font-size:13px;background:var(--paper-card);border-top:1px solid var(--paper-line)}
 #toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,40px);opacity:0;background:var(--ink);color:var(--paper);padding:11px 20px;border-radius:99px;font:600 14px var(--body);z-index:99;transition:.3s}
 #toast.on{transform:translate(-50%,0);opacity:1}
+#htog{position:fixed;right:14px;bottom:14px;z-index:55;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1px solid var(--paper-line);border-radius:99px;background:rgba(246,241,231,.92);color:var(--ink);font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(20,18,16,.12);transition:border-color .2s,background .2s,color .2s}
+#htog:hover{border-color:var(--ink)}
+#htog.off{opacity:.65}
 </style>
 </head>
 <body>
@@ -599,10 +602,42 @@ footer{padding:30px 0 40px;text-align:center;color:var(--ink-mute);font-size:13p
 <footer><div class="wrap">© 2026 Dhruv Singh Bhakuni. Numbers shown are from YouTube Studio and Instagram Insights screenshots taken in December 2026.</div></footer>
 
 <div id="toast" role="status"></div>
+<button id="htog" type="button" aria-pressed="true">Sound: On</button>
 
 <script>
 (function(){
   var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+
+  /* sound & tactile haptics */
+  var AC=window.AudioContext||window.webkitAudioContext,actx=null,hOn=true,htog=$('#htog'),lastScrub=0;
+  try{if(localStorage.getItem('dsb_sound')==='0')hOn=false}catch(e){}
+  function syncH(){if(!htog)return;htog.textContent=hOn?'Sound: On':'Sound: Off';htog.classList.toggle('off',!hOn);htog.setAttribute('aria-pressed',hOn?'true':'false')}
+  syncH();
+  function tone(f1,f2,dur,vol,type){
+    if(!hOn||!AC)return;
+    try{
+      if(!actx)actx=new AC();
+      if(actx.state==='suspended')actx.resume();
+      var t=actx.currentTime,o=actx.createOscillator(),g=actx.createGain();
+      o.type=type||'sine';
+      o.frequency.setValueAtTime(f1,t);
+      if(f2!==f1)o.frequency.exponentialRampToValueAtTime(f2,t+dur);
+      g.gain.setValueAtTime(vol,t);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+      o.connect(g);g.connect(actx.destination);
+      o.start(t);o.stop(t+dur);
+    }catch(e){}
+  }
+  function vib(ms){try{if(hOn&&navigator.vibrate)navigator.vibrate(ms||8)}catch(e){}}
+  function hTap(){tone(820,380,0.022,0.035,'triangle');vib(8)}
+  function hPop(){tone(420,760,0.038,0.04,'sine');vib(12)}
+  function hTick(){var now=performance.now();if(now-lastScrub<45)return;lastScrub=now;tone(1150,900,0.012,0.018,'sine')}
+  if(htog){htog.addEventListener('click',function(){hOn=!hOn;try{localStorage.setItem('dsb_sound',hOn?'1':'0')}catch(e){}syncH();if(hOn)hPop()})}
+  document.addEventListener('click',function(e){
+    var el=e.target.closest&&e.target.closest('a,button,summary,.story');
+    if(!el||el===htog)return;
+    if(el.matches('.card,.rexp,.pin'))hPop();else hTap();
+  });
 
   /* scroll progress */
   var prog=$('#prog');
@@ -710,7 +745,7 @@ footer{padding:30px 0 40px;text-align:center;color:var(--ink-mute);font-size:13p
   /* spike scrubber */
   var P=[[40,199],[320,199],[500,198],[512,196],[530,20],[546,168],[562,190],[580,195],[610,197]],svg=$('#spike svg'),scl=$('#scl'),scd=$('#scd'),sct=$('#sct'),scr=$('#scr');
   function yAt(x){for(var i=1;i<P.length;i++){if(x<=P[i][0]){var a=P[i-1],b=P[i],k=(x-a[0])/(b[0]-a[0]);return a[1]+(b[1]-a[1])*k}}return P[P.length-1][1]}
-  function scrub(e){var b=svg.getBoundingClientRect(),x=Math.max(40,Math.min(610,(e.clientX-b.left)/b.width*620)),y=yAt(x),v=Math.max(0,(200-y)/180*86),d=new Date(2026,10,15+Math.round((x-40)/570*29)),m=d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+  function scrub(e){hTick();var b=svg.getBoundingClientRect(),x=Math.max(40,Math.min(610,(e.clientX-b.left)/b.width*620)),y=yAt(x),v=Math.max(0,(200-y)/180*86),d=new Date(2026,10,15+Math.round((x-40)/570*29)),m=d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
     scl.setAttribute('x1',x);scl.setAttribute('x2',x);scd.setAttribute('cx',x);scd.setAttribute('cy',y);sct.setAttribute('x',Math.min(x+8,470));sct.textContent=m+' · about '+(v<1?'under 1':Math.round(v))+'L views';[scl,scd,sct].forEach(function(n){n.setAttribute('opacity',1)})}
   scr.addEventListener('pointermove',scrub);scr.addEventListener('pointerdown',scrub);
   scr.addEventListener('pointerleave',function(){[scl,scd,sct].forEach(function(n){n.setAttribute('opacity',0)})});
