@@ -251,56 +251,41 @@ details p{padding:0 4px 22px 46px;color:#3d3731;max-width:58ch}
 
 /* Journey */
 #journey{padding:96px 0 48px}
-.jsum{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}
-.jsum div{border:1px solid var(--paper-line);border-radius:16px;background:var(--paper-card);padding:16px 18px}
+.jsum{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px}
+.jsum div{border:1px solid var(--paper-line);border-radius:16px;background:var(--paper-card);padding:18px 20px}
 .jsum b{display:block;font:800 clamp(30px,4.5vw,50px) var(--display);font-stretch:80%;line-height:1;color:var(--accent)}
 .jsum span{font-size:14px;color:var(--ink-mute)}
-.gantt{border:1px solid var(--paper-line);border-radius:16px;background:var(--paper-card);padding:20px 18px 16px;margin-bottom:22px;overflow-x:auto}
-.gin{min-width:640px}
-.gax{display:grid;grid-template-columns:130px 1fr;font:500 11px var(--mono);color:var(--ink-mute);letter-spacing:.06em;margin-bottom:6px}
-.gax div{position:relative;height:16px}
-.gax div i{position:absolute;font-style:normal;transform:translateX(-50%)}
-.gax div i:last-child{transform:translateX(-100%);white-space:nowrap}
-.grow{display:grid;grid-template-columns:130px 1fr;align-items:center;min-height:30px;border-top:1px solid var(--paper-line)}
-.grow>span{font-size:13px;color:var(--ink-mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:10px}
-.gtrack{position:relative;height:30px;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/24 - 1px),rgba(20,18,16,.05) calc(100%/24 - 1px) calc(100%/24))}
-.gbar{position:absolute;top:6px;height:18px;border:0;border-radius:9px;background:var(--ink);cursor:pointer;transition:transform .2s,opacity .2s;padding:0}
-.gbar.t-fulltime{background:var(--accent)}
-.gbar.t-freelance{background:var(--ink)}
-.gbar.t-intern{background:var(--ink-mute)}
-.gbar:hover,.gbar.on{transform:scaleY(1.25)}
-.gbar.now::after{content:"";position:absolute;right:-3px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--paper);border:2px solid var(--accent)}
-.jf{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
-.jf button{border:1px solid var(--paper-line);background:transparent;color:var(--ink-mute);border-radius:99px;padding:8px 18px;font:500 14px var(--body);cursor:pointer;transition:all .2s}
-.jf button:hover{border-color:var(--ink);color:var(--ink)}
-.jf button.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.tl{position:relative;display:grid;gap:0;--p:0%}
-.tl::before{content:"";position:absolute;left:23px;top:0;bottom:0;width:2px;background:var(--paper-line)}
-.tl::after{content:"";position:absolute;left:23px;top:0;width:2px;height:var(--p);background:var(--accent)}
-.yr{position:relative;padding:6px 0 18px 64px}
-.yr span{font:800 clamp(24px,3.2vw,36px) var(--display);font-stretch:80%;letter-spacing:-.02em;color:var(--ink)}
-.yr::before{content:"";position:absolute;left:15px;top:14px;width:18px;height:18px;transform:rotate(45deg);background:var(--accent);border-radius:4px}
-.it{position:relative;display:grid;grid-template-columns:48px 1fr;gap:16px;padding:0 0 22px}
-.it[hidden]{display:none}
-.mono-badge{position:relative;z-index:1;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--paper);border:2px solid var(--paper-line);font:700 14px var(--mono);color:var(--ink-mute);transition:all .3s}
-.it.lit .mono-badge{border-color:var(--accent);color:var(--accent)}
+.jtracks{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:start}
+.jcol-h{font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-mute);margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--paper-line);display:flex;justify-content:space-between;align-items:center}
+.jlist{display:grid;gap:14px}
 .jb{border:1px solid var(--paper-line);border-radius:16px;background:var(--paper-card);padding:20px 22px 22px;transition:border-color .2s}
-.it:hover .jb,.it.pulse .jb{border-color:var(--ink)}
-.jb .when{font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-mute)}
-.jb h3{font-size:clamp(22px,2.8vw,30px);font-weight:700;margin-top:6px}
-.jb .org{color:var(--accent);font-weight:600;font-size:15px;margin:6px 0 12px}
-.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-.pill{border-radius:99px;padding:4px 12px;font:600 12px var(--mono);letter-spacing:.04em;border:1px solid var(--paper-line);color:var(--ink-mute)}
+.jb:hover{border-color:var(--ink)}
+.jb.lead-role{border-color:var(--ink);background:var(--paper)}
+.jb .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.jb .when{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-mute)}
+.jb .when.live{color:var(--accent)}
+.jb h3{font-size:clamp(21px,2.4vw,27px);font-weight:700;margin-top:8px}
+.jb .org{color:var(--accent);font-weight:600;font-size:15px;margin:4px 0 12px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.pill{border-radius:99px;padding:4px 12px;font:600 11px var(--mono);letter-spacing:.04em;border:1px solid var(--paper-line);color:var(--ink-mute)}
 .pill.hl{background:rgba(230,74,25,.1);border-color:transparent;color:var(--accent)}
 .pill.t-fulltime{border-color:var(--ink);color:var(--ink)}
-.jb ul{list-style:none;display:grid;gap:6px;color:#3d3731;max-width:64ch;font-size:16px}
+.jb ul{list-style:none;display:grid;gap:6px;color:#3d3731;font-size:15px}
 .jb li{padding-left:18px;position:relative}
 .jb li::before{content:"→";position:absolute;left:0;color:var(--accent)}
-.edu{margin-top:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.retainer-card{border:1px solid var(--paper-line);border-radius:16px;background:var(--paper-card);padding:18px 20px;transition:border-color .2s}
+.retainer-card:hover{border-color:var(--ink)}
+.retainer-card .rhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.retainer-card h3{font-size:20px;font-weight:700}
+.retainer-card .rtag{font:600 11px var(--mono);color:var(--accent);text-transform:uppercase;letter-spacing:.05em}
+.retainer-card .rsub{font-size:13px;color:var(--ink-mute);margin:4px 0 8px}
+.retainer-card p{font-size:14px;color:#3d3731;line-height:1.5}
+.edu{margin-top:24px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .edu div{border:1px solid var(--paper-line);border-radius:16px;padding:18px;background:var(--paper-card)}
 .edu b{display:block;font:700 20px var(--display)}
 .edu span{color:var(--ink-mute);font-size:14px}
-@media (max-width:700px){.jsum{grid-template-columns:1fr 1fr 1fr;gap:8px}.jsum div{padding:12px}.it{grid-template-columns:36px 1fr;gap:10px}.mono-badge{width:36px;height:36px;font-size:11px}.tl::before,.tl::after{left:17px}.yr{padding-left:50px}.yr::before{left:9px}.jb{padding:16px}.edu{grid-template-columns:1fr}}
+@media (max-width:860px){.jtracks{grid-template-columns:1fr}}
+@media (max-width:700px){.jsum{grid-template-columns:1fr 1fr 1fr;gap:8px}.jsum div{padding:12px}.jb{padding:16px}.edu{grid-template-columns:1fr}}
 
 /* Contact & Footer */
 #contact{padding:100px 0 56px;text-align:center;border-top:1px solid var(--paper-line);background:var(--paper-card)}
@@ -524,70 +509,77 @@ footer{padding:30px 0 40px;text-align:center;color:var(--ink-mute);font-size:13p
 </div></section>
 
 <section id="journey"><div class="wrap">
-  <div class="head"><h2>The journey so far.</h2><p>From one food page to a 51K-subscriber YouTube channel, in under two years. Tap a bar to jump to that role.</p></div>
-  <div class="jsum"><div><b>8</b><span>roles and projects</span></div><div><b>2</b><span>running right now</span></div><div><b>24</b><span>months, Jan 2025 to Dec 2026</span></div></div>
-  <div class="gantt"><div class="gin"><div class="gax"><span></span><div><i style="left:0%">JAN 25</i><i style="left:33.3%">SEP 25</i><i style="left:66.6%">MAY 26</i><i style="left:100%">DEC 26</i></div></div><div id="gb2"></div></div></div>
-  <div class="jf" role="group" aria-label="Filter roles"><button type="button" class="on" data-f="all">All</button><button type="button" data-f="Full-time">Full-time</button><button type="button" data-f="Freelance">Freelance</button><button type="button" data-f="Intern">Internship</button></div>
-  <div class="tl" id="tl">
-    <div class="yr" data-g="now"><span>Running right now</span></div>
-    <article class="it jcard" data-type="Full-time" data-start="2026-09" data-end="2026-12" data-name="Matrix Academy" id="r-ma">
-      <div class="mono-badge" aria-hidden="true">MA</div>
-      <div class="jb"><div class="when">Sep 2026 to now</div>
-        <h3>Content Manager</h3><div class="org">Matrix Academy · Jaipur</div>
-        <div class="pills"><span class="pill t-fulltime">Full-time</span><span class="pill hl">200+ ideas · 51K-sub channel</span></div>
-        <ul><li>Lead YouTube and Instagram planning around audience needs and growth goals.</li><li>Keep comparison and KPI sheets that reveal competitor gaps.</li><li>Write SEO-focused YouTube titles, tags, thumbnail direction and blog content.</li><li>Built a content bank of 200+ ideas, plus scraping workflows that track competitor content and blogs.</li></ul></div>
-    </article>
-    <article class="it jcard" data-type="Freelance" data-start="2026-01" data-end="2026-12" data-name="ShreeGovindDevjiWale" id="r-sg">
-      <div class="mono-badge" aria-hidden="true">SG</div>
-      <div class="jb"><div class="when">Jan 2026 to now</div>
-        <h3>Social Media Content Manager</h3><div class="org">ShreeGovindDevjiWale (unofficial Instagram account) · Jaipur</div>
-        <div class="pills"><span class="pill t-freelance">Freelance</span><span class="pill hl">386K follower account</span></div>
-        <ul><li>Run the account from ideas and calendar to publishing and performance review.</li><li>Oversee uploads and read performance to guide the next posts.</li></ul></div>
-    </article>
-    <div class="yr" data-g="2026"><span>Earlier in 2026</span></div>
-    <article class="it jcard" data-type="Freelance" data-start="2026-08" data-end="2026-11" data-name="Vistora" id="r-vi">
-      <div class="mono-badge" aria-hidden="true">VI</div>
-      <div class="jb"><div class="when">Aug to Nov 2026</div>
-        <h3>Social Media Executive</h3><div class="org">Vistora · Jaipur</div>
-        <div class="pills"><span class="pill t-freelance">Freelance</span><span class="pill hl">10M+ view Reel</span></div>
-        <ul><li>Worked with a cinematography page for weddings and hospitality to open shoot chances with an agency.</li><li>Created a Reel that crossed 10 million views.</li></ul></div>
-    </article>
-    <article class="it jcard" data-type="Full-time" data-start="2026-02" data-end="2026-09" data-name="SORT" id="r-so">
-      <div class="mono-badge" aria-hidden="true">SO</div>
-      <div class="jb"><div class="when">Feb to Sep 2026</div>
-        <h3>Social Media Manager</h3><div class="org">SORT · Mansarovar, Jaipur</div>
-        <div class="pills"><span class="pill t-fulltime">Full-time</span><span class="pill hl">Meta Ads to online sales</span></div>
-        <ul><li>Managed planning, publishing and engagement to lift brand visibility.</li><li>Supported influencer marketing and drove online sales with Meta Ads.</li></ul></div>
-    </article>
-    <article class="it jcard" data-type="Intern" data-start="2025-11" data-end="2026-02" data-name="Invocob Enterprise" id="r-in">
-      <div class="mono-badge" aria-hidden="true">IN</div>
-      <div class="jb"><div class="when">Nov 2025 to Feb 2026</div>
-        <h3>Social Media Manager, Videographer and Editor</h3><div class="org">Invocob Enterprise · Jaipur</div>
-        <div class="pills"><span class="pill t-intern">Intern</span><span class="pill hl">Podcast shoots</span></div>
-        <ul><li>Worked with a digital marketing agency to plan and shoot podcast episodes, including scripts.</li><li>Supported lead generation through coordinated content and campaigns.</li></ul></div>
-    </article>
-    <div class="yr" data-g="2025"><span>2025</span></div>
-    <article class="it jcard" data-type="Freelance" data-start="2025-01" data-end="2025-08" data-name="Jaipur Food Fantasy" id="r-jf">
-      <div class="mono-badge" aria-hidden="true">JF</div>
-      <div class="jb"><div class="when">Jan to Aug 2025</div>
-        <h3>Social Media and Content Creator</h3><div class="org">Jaipur Food Fantasy · Jaipur</div>
-        <div class="pills"><span class="pill t-freelance">Freelance</span><span class="pill hl">35K+ follower page</span></div>
-        <ul><li>Handled Instagram and YouTube strategy, production and editing for a brand with 35K+ followers.</li><li>Approached brands and built collaborations to widen the page's partnerships.</li></ul></div>
-    </article>
-    <article class="it jcard" data-type="Freelance" data-start="2025-01" data-end="2025-08" data-name="Pav Bhaji FR" id="r-pb">
-      <div class="mono-badge" aria-hidden="true">PB</div>
-      <div class="jb"><div class="when">Jan to Aug 2025</div>
-        <h3>Content Creator</h3><div class="org">Pav Bhaji FR · Jaipur</div>
-        <div class="pills"><span class="pill t-freelance">Freelance</span><span class="pill hl">1M+ view Reels</span></div>
-        <ul><li>Planned strategy and produced shoots, edits and Reels for a page with 2.6K+ followers.</li><li>Matched regular content to Instagram formats and trends. Multiple Reels crossed 1 million views.</li></ul></div>
-    </article>
-    <article class="it jcard" data-type="Freelance" data-start="2025-01" data-end="2025-08" data-name="Banjaaraahi" id="r-bj">
-      <div class="mono-badge" aria-hidden="true">BJ</div>
-      <div class="jb"><div class="when">Jan to Aug 2025</div>
-        <h3>Blogger and Community Manager</h3><div class="org">Banjaaraahi, Jaipur travel and trekking community</div>
-        <div class="pills"><span class="pill t-freelance">Freelance</span><span class="pill hl">Blog + community</span></div>
-        <ul><li>Created blog and social content, and supported community management, engagement and lead generation.</li></ul></div>
-    </article>
+  <div class="head"><h2>Career &amp; brand partnerships.</h2><p>Steady upward progression in content leadership alongside ongoing brand retainers and viral campaigns.</p></div>
+  <div class="jsum">
+    <div><b>2+ yrs</b><span>in content &amp; social growth</span></div>
+    <div><b>5+</b><span>brands &amp; channels scaled</span></div>
+    <div><b>2</b><span>active ongoing mandates</span></div>
+  </div>
+  <div class="jtracks">
+    <div>
+      <div class="jcol-h"><span>Core Leadership Track</span><span>Progression</span></div>
+      <div class="jlist">
+        <article class="jb lead-role">
+          <div class="top"><span class="when live">Current · Full-time</span><span class="pill hl">51K-sub channel · 200+ ideas</span></div>
+          <h3>Content Manager</h3>
+          <div class="org">Matrix Academy · Jaipur</div>
+          <ul>
+            <li>Lead YouTube and Instagram content planning around audience needs and growth objectives.</li>
+            <li>Maintain competitor comparison and KPI tracking sheets to uncover growth gaps.</li>
+            <li>Direct SEO-focused YouTube titles, tags, thumbnails, and blog content.</li>
+            <li>Built a 200+ idea content bank and automated scraping workflows for competitor tracking.</li>
+          </ul>
+        </article>
+        <article class="jb">
+          <div class="top"><span class="when">2026 · Full-time</span><span class="pill t-fulltime">Meta Ads &amp; Influencers</span></div>
+          <h3>Social Media Manager</h3>
+          <div class="org">SORT · Mansarovar, Jaipur</div>
+          <ul>
+            <li>Owned social planning, publishing, and engagement to strengthen brand visibility.</li>
+            <li>Supported influencer marketing initiatives and drove online sales via Meta Ads.</li>
+          </ul>
+        </article>
+        <article class="jb">
+          <div class="top"><span class="when">Early Career · Agency</span><span class="pill">Podcast &amp; Lead Gen</span></div>
+          <h3>Social Media, Videographer &amp; Editor</h3>
+          <div class="org">Invocob Enterprise · Jaipur</div>
+          <ul>
+            <li>Planned, scripted, and shot agency podcast episodes for client channels.</li>
+            <li>Supported lead-generation campaigns with coordinated short-form video.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+    <div>
+      <div class="jcol-h"><span>Brand Retainers &amp; Campaigns</span><span>2025 – Present</span></div>
+      <div class="jlist">
+        <article class="retainer-card">
+          <div class="rhead"><h3>ShreeGovindDevjiWale</h3><span class="rtag">Ongoing · 386K Followers</span></div>
+          <div class="rsub">Social Media Content Manager (Independent)</div>
+          <p>End-to-end ideation, calendar planning, publishing, and performance review for a 386K-follower page generating 12.9M views in 30 days.</p>
+        </article>
+        <article class="retainer-card">
+          <div class="rhead"><h3>Vistora</h3><span class="rtag">10M+ View Reel</span></div>
+          <div class="rsub">Social Media Executive · Weddings &amp; Hospitality</div>
+          <p>Partnered with a cinematography brand to open agency shoot opportunities and produced a Reel that crossed 10 million views (+60.5% followers).</p>
+        </article>
+        <article class="retainer-card">
+          <div class="rhead"><h3>Jaipur Food Fantasy</h3><span class="rtag">35K+ Followers</span></div>
+          <div class="rsub">Social Media &amp; Content Strategy</div>
+          <p>Managed Instagram and YouTube production and built brand outreach collaborations to expand partnerships.</p>
+        </article>
+        <article class="retainer-card">
+          <div class="rhead"><h3>Pav Bhaji FR</h3><span class="rtag">Multiple 1M+ Reels</span></div>
+          <div class="rsub">Content Strategy &amp; Reels Production</div>
+          <p>Directed shoots, edits, and format-aligned Reels for a 2.6K+ follower page, taking multiple Reels past 1 million views.</p>
+        </article>
+        <article class="retainer-card">
+          <div class="rhead"><h3>Banjaaraahi</h3><span class="rtag">Community &amp; Blogs</span></div>
+          <div class="rsub">Blogger &amp; Community Manager · Travel</div>
+          <p>Created blog and social content while supporting community engagement and lead generation.</p>
+        </article>
+      </div>
+    </div>
   </div>
   <div class="edu"><div><b>BBA</b><span>Pursuing</span></div><div><b>Class XII, CBSE (PCM)</b><span>68.8%</span></div><div><b>Class X, CBSE</b><span>84.4%</span></div></div>
 </div></section>
@@ -729,30 +721,6 @@ footer{padding:30px 0 40px;text-align:center;color:var(--ink-mute);font-size:13p
   function pick(k){pins.forEach(function(x,i){x.classList.toggle('on',i===k)});tabs.forEach(function(x,i){x.classList.toggle('on',i===k)});var d=D[k];$('#pk').textContent=d[0];$('#pb').textContent=d[1];$('#pd').textContent=d[2];$('#pp').textContent=d[3]}
   pins.concat(tabs).forEach(function(x){x.addEventListener('click',function(){pick(+x.dataset.k)})});
 
-  /* journey */
-  (function(){
-    var cards=$$('.jcard'),gb=$('#gb2'),tl=$('#tl'),MON=24;
-    function mi(v){var a=v.split('-');return (+a[0]-2025)*12+(+a[1]-1)}
-    cards.forEach(function(c){
-      var st=mi(c.dataset.start),en=mi(c.dataset.end)+1,row=document.createElement('div');row.className='grow';
-      row.innerHTML='<span>'+c.dataset.name+'</span><div class="gtrack"></div>';
-      var b=document.createElement('button');b.type='button';b.className='gbar t-'+c.dataset.type.toLowerCase().replace('-','')+(c.dataset.end==='2026-12'?' now':'');
-      b.style.left=(st/MON*100)+'%';b.style.width=((en-st)/MON*100)+'%';b.setAttribute('aria-label',c.dataset.name+', '+c.dataset.type);
-      b.addEventListener('click',function(){c.scrollIntoView({behavior:'smooth',block:'center'});c.classList.remove('pulse');void c.offsetWidth;c.classList.add('pulse');$$('.gbar').forEach(function(x){x.classList.toggle('on',x===b)})});
-      $('.gtrack',row).appendChild(b);row.dataset.type=c.dataset.type;gb.appendChild(row);
-    });
-    $$('.jf button').forEach(function(f){f.addEventListener('click',function(){
-      $$('.jf button').forEach(function(x){x.classList.toggle('on',x===f)});
-      var v=f.dataset.f;cards.forEach(function(c){c.hidden=!(v==='all'||c.dataset.type===v)});
-      $$('.grow',gb).forEach(function(r){r.style.display=(v==='all'||r.dataset.type===v)?'':'none'});
-      $$('.yr').forEach(function(y){var any=false,n=y.nextElementSibling;while(n&&!n.classList.contains('yr')){if(n.classList&&n.classList.contains('jcard')&&!n.hidden)any=true;n=n.nextElementSibling}y.style.display=any?'':'none'});
-      onTl();
-    })});
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('lit',e.isIntersecting)})},{rootMargin:'-35% 0px -35% 0px'});
-    cards.forEach(function(c){io.observe(c)});
-    function onTl(){var b=tl.getBoundingClientRect(),y=innerHeight*.5;tl.style.setProperty('--p',Math.max(0,Math.min(b.height,y-b.top))+'px')}
-    addEventListener('scroll',onTl,{passive:true});addEventListener('resize',onTl);onTl();
-  })();
 })();
 </script>
 </body>
