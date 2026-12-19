@@ -66,12 +66,18 @@ nav ul{display:flex;gap:22px;list-style:none;font-size:14px;font-weight:500}
 nav ul a{text-decoration:none;color:var(--ink-mute);transition:color .2s}
 nav ul a:hover{color:var(--ink)}
 nav .mnav{display:none;background:transparent;border:1px solid var(--paper-line);color:var(--ink);border-radius:99px;padding:7px 14px;font:600 13px var(--body);cursor:pointer}
+.htog{background:transparent;border:1px solid var(--paper-line);color:var(--ink);border-radius:99px;padding:7px 12px;font:600 11px var(--mono);letter-spacing:.05em;text-transform:uppercase;cursor:pointer;white-space:nowrap;transition:border-color .2s,opacity .2s}
+.htog:hover{border-color:var(--ink)}
+.htog.off{opacity:.6}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--ink);border-radius:99px;padding:11px 20px;font:600 14px var(--body);background:var(--ink);color:var(--paper);text-decoration:none;cursor:pointer;transition:transform .2s,background .2s,border-color .2s,color .2s}
 .btn:hover{transform:translateY(-2px);background:var(--accent);border-color:var(--accent);color:var(--noc-text)}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--paper-line)}
 .btn.ghost:hover{border-color:var(--ink);background:transparent;color:var(--ink)}
 @media (max-width:780px){
   nav .mnav{display:inline-flex;margin-left:auto}
+  nav .bar{gap:8px;padding:6px 6px 6px 14px}
+  nav .btn{padding:8px 14px;font-size:13px}
+  .htog{padding:6px 10px;font-size:10px}
   nav ul{display:none;position:absolute;left:0;right:0;top:calc(100% + 8px);flex-direction:column;gap:0;padding:8px;border:1px solid var(--paper-line);border-radius:18px;background:var(--paper);box-shadow:0 16px 40px rgba(20,18,16,.14)}
   nav ul.open{display:flex}
   nav ul a{display:block;padding:10px 14px;border-radius:10px}
@@ -212,8 +218,8 @@ nav .mnav{display:none;background:transparent;border:1px solid var(--paper-line)
 .card.ph .shot img{object-position:top center}
 .card:hover .shot img{transform:scale(1.04)}
 .card.vis .shot img{object-position:50% 27%;filter:brightness(1.08) contrast(1.04)}
-.card .tag{position:absolute;z-index:2;left:12px;top:12px;padding:5px 11px;border-radius:99px;background:var(--ink);color:var(--paper);font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase}
-.card .body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:12px;flex:1}
+.card .tag{align-self:flex-start;padding:4px 10px;border-radius:99px;background:var(--ink);color:var(--paper);font:600 10px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.card .body{padding:16px 20px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
 .card h3{font-size:26px;font-weight:700}
 .card .role{font-size:14px;color:var(--ink-mute)}
 .card .st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:auto;padding-top:10px}
@@ -298,9 +304,6 @@ details p{padding:0 4px 22px 46px;color:#3d3731;max-width:58ch}
 footer{padding:30px 0 40px;text-align:center;color:var(--ink-mute);font-size:13px;background:var(--paper-card);border-top:1px solid var(--paper-line)}
 #toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,40px);opacity:0;background:var(--ink);color:var(--paper);padding:11px 20px;border-radius:99px;font:600 14px var(--body);z-index:99;transition:.3s}
 #toast.on{transform:translate(-50%,0);opacity:1}
-#htog{position:fixed;right:14px;bottom:14px;z-index:55;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1px solid var(--paper-line);border-radius:99px;background:rgba(246,241,231,.92);color:var(--ink);font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(20,18,16,.12);transition:border-color .2s,background .2s,color .2s}
-#htog:hover{border-color:var(--ink)}
-#htog.off{opacity:.65}
 </style>
 </head>
 <body>
@@ -317,6 +320,7 @@ footer{padding:30px 0 40px;text-align:center;color:var(--ink-mute);font-size:13p
     <li><a href="#craft" rel="noreferrer nofollow">Craft</a></li>
     <li><a href="#journey" rel="noreferrer nofollow">Journey</a></li>
   </ul>
+  <button class="htog" id="htog" type="button" aria-pressed="true">Sound: On</button>
   <a class="btn" href="#contact" rel="noreferrer nofollow">Let's talk</a>
 </div></div></nav>
 
@@ -470,28 +474,28 @@ footer{padding:30px 0 40px;text-align:center;color:var(--ink-mute);font-size:13p
   </div>
   <div class="scroller" id="sc" tabindex="0" aria-label="Selected work">
     <button class="card" type="button" data-imgs="assets/yt-coachings.jpg,assets/yt-matrix-audience.jpg" data-cap="MATRIX HIGH SCHOOL · YouTube Studio · channel insights (90 days) and audience (28 days)">
-      <div class="shot"><span class="tag">YouTube · Matrix Academy</span><img src="assets/yt-coachings.jpg" alt="YouTube Studio channel insights for Matrix High School showing 1.3 Cr views and 51,160 subscribers" loading="lazy"></div>
-      <div class="body"><h3>Matrix High School</h3><p class="role">Content Manager, Sep 2026 to now. YouTube and Instagram planning, SEO titles, tags and thumbnail direction.</p>
+      <div class="shot"><img src="assets/yt-coachings.jpg" alt="YouTube Studio channel insights for Matrix High School showing 1.3 Cr views and 51,160 subscribers" loading="lazy"></div>
+      <div class="body"><span class="tag">YouTube · Matrix Academy</span><h3>Matrix High School</h3><p class="role">Content Manager, Sep 2026 to now. YouTube and Instagram planning, SEO titles, tags and thumbnail direction.</p>
       <div class="st"><div><b>1.3 Cr</b><span>views, 90 days</span></div><div><b>51,160</b><span>subscribers</span></div><div><b>20.9L</b><span>monthly audience</span></div></div></div>
     </button>
     <button class="card ph vis" type="button" data-imgs="assets/ig-vistora.jpg" data-cap="VISTORA · Instagram Insights · 30 days">
-      <div class="shot"><span class="tag">Instagram · Vistora</span><img src="assets/ig-vistora.jpg" alt="Instagram dashboard showing 11,589,504 views and 7,501,840 viewers in 30 days" loading="lazy"></div>
-      <div class="body"><h3>Vistora</h3><p class="role">Social Media Executive (freelance), Aug to Nov 2026. Weddings and hospitality cinematography page. One Reel crossed 10 million views.</p>
+      <div class="shot"><img src="assets/ig-vistora.jpg" alt="Instagram dashboard showing 11,589,504 views and 7,501,840 viewers in 30 days" loading="lazy"></div>
+      <div class="body"><span class="tag">Instagram · Vistora</span><h3>Vistora</h3><p class="role">Social Media Executive (freelance), Aug to Nov 2026. Weddings and hospitality cinematography page. One Reel crossed 10 million views.</p>
       <div class="st"><div><b>1.16 Cr</b><span>views, 30 days</span></div><div><b>75L</b><span>viewers</span></div><div><b>+60.5%</b><span>followers</span></div></div></div>
     </button>
     <button class="card ph" type="button" data-imgs="assets/ig-govinddevji.jpg" data-cap="SHRI GOVIND DEVJI WALE · Instagram profile and dashboard">
-      <div class="shot"><span class="tag">Instagram · Freelance</span><img src="assets/ig-govinddevji.jpg" alt="Instagram profile of Shri Govind Devji Wale with 386K followers and 12.9M views in 30 days" loading="lazy"></div>
-      <div class="body"><h3>Shri Govind Devji Wale</h3><p class="role">Social Media Content Manager (freelance), Jan 2026 to now. Unofficial darshan updates page. Ideas, calendar, uploads and performance reviews.</p>
+      <div class="shot"><img src="assets/ig-govinddevji.jpg" alt="Instagram profile of Shri Govind Devji Wale with 386K followers and 12.9M views in 30 days" loading="lazy"></div>
+      <div class="body"><span class="tag">Instagram · Freelance</span><h3>Shri Govind Devji Wale</h3><p class="role">Social Media Content Manager (freelance), Jan 2026 to now. Unofficial darshan updates page. Ideas, calendar, uploads and performance reviews.</p>
       <div class="st"><div><b>386K</b><span>followers</span></div><div><b>12.9M</b><span>views, 30 days</span></div><div><b>2,377</b><span>posts</span></div></div></div>
     </button>
     <button class="card" type="button" data-imgs="assets/yt-matrix-overview.jpg" data-cap="BEST COACHINGS IN SIKAR · YouTube Studio · 28 days">
-      <div class="shot"><span class="tag">YouTube · Sikar</span><img src="assets/yt-matrix-overview.jpg" alt="YouTube Studio insights for Best Coachings In Sikar showing 9.2K views and 148.8 watch hours" loading="lazy"></div>
-      <div class="body"><h3>Best Coachings In Sikar</h3><p class="role">Manager access. Comparison videos such as Kota vs Sikar and top NEET coaching lists.</p>
+      <div class="shot"><img src="assets/yt-matrix-overview.jpg" alt="YouTube Studio insights for Best Coachings In Sikar showing 9.2K views and 148.8 watch hours" loading="lazy"></div>
+      <div class="body"><span class="tag">YouTube · Sikar</span><h3>Best Coachings In Sikar</h3><p class="role">Manager access. Comparison videos such as Kota vs Sikar and top NEET coaching lists.</p>
       <div class="st"><div><b>9.2K</b><span>views, 28 days</span></div><div><b>148.8</b><span>watch hours</span></div><div><b>+28</b><span>subscribers</span></div></div></div>
     </button>
     <button class="card" type="button" data-imgs="assets/yt-goodschools.jpg" data-cap="GOOD SCHOOLS IN RAJASTHAN · YouTube Studio · 28 days">
-      <div class="shot"><span class="tag">YouTube · Rajasthan</span><img src="assets/yt-goodschools.jpg" alt="YouTube Studio insights for Good Schools in Rajasthan showing 2.8K views and 406 subscribers" loading="lazy"></div>
-      <div class="body"><h3>Good Schools in Rajasthan</h3><p class="role">Manager access. Boarding, CBSE and sports school guides for Sikar families.</p>
+      <div class="shot"><img src="assets/yt-goodschools.jpg" alt="YouTube Studio insights for Good Schools in Rajasthan showing 2.8K views and 406 subscribers" loading="lazy"></div>
+      <div class="body"><span class="tag">YouTube · Rajasthan</span><h3>Good Schools in Rajasthan</h3><p class="role">Manager access. Boarding, CBSE and sports school guides for Sikar families.</p>
       <div class="st"><div><b>2.8K</b><span>views, 28 days</span></div><div><b>45.8</b><span>watch hours</span></div><div><b>406</b><span>subscribers</span></div></div></div>
     </button>
   </div>
@@ -602,14 +606,13 @@ footer{padding:30px 0 40px;text-align:center;color:var(--ink-mute);font-size:13p
 <footer><div class="wrap">© 2026 Dhruv Singh Bhakuni. Numbers shown are from YouTube Studio and Instagram Insights screenshots taken in December 2026.</div></footer>
 
 <div id="toast" role="status"></div>
-<button id="htog" type="button" aria-pressed="true">Sound: On</button>
 
 <script>
 (function(){
   var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 
   /* sound & tactile haptics engine */
-  var AC=window.AudioContext||window.webkitAudioContext,actx=null,hOn=true,htog=$('#htog'),lastScrub=0,lastCount=0,lastHover=0;
+  var AC=window.AudioContext||window.webkitAudioContext,actx=null,hOn=true,htog=$('#htog'),lastScrub=0,lastCount=0,lastHover=0,interacted=false;
   try{if(localStorage.getItem('dsb_sound')==='0')hOn=false}catch(e){}
   function syncH(){if(!htog)return;htog.textContent=hOn?'Sound: On':'Sound: Off';htog.classList.toggle('off',!hOn);htog.setAttribute('aria-pressed',hOn?'true':'false')}
   syncH();
@@ -629,9 +632,10 @@ footer{padding:30px 0 40px;text-align:center;color:var(--ink-mute);font-size:13p
       o.start(t);o.stop(t+dur+0.01);
     }catch(e){}
   }
-  function vib(ms){try{if(hOn&&navigator.vibrate)navigator.vibrate(ms||8)}catch(e){}}
-  function unlock(){try{var c=ctx();if(c&&c.state==='suspended')c.resume()}catch(e){}}
+  function vib(ms){try{if(interacted&&hOn&&navigator.vibrate)navigator.vibrate(ms||8)}catch(e){}}
+  function unlock(){interacted=true;try{var c=ctx();if(c&&c.state==='suspended')c.resume()}catch(e){}}
   addEventListener('pointerdown',unlock,{once:true,passive:true});
+  addEventListener('keydown',unlock,{once:true,passive:true});
 
   /* named sound cues */
   function hTap(){tone(840,420,0.024,0.04,'triangle');vib(8)}
